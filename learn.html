@@ -129,6 +129,17 @@
                     </div>
                 </div>
 
+                <!-- Previous / Next Lesson Navigation Bar (Matching Classroom Screenshot) -->
+                <div class="lms-lesson-nav-bar">
+                    <button type="button" class="lms-nav-pill-btn" id="btn-prev-lesson" onclick="goPrevLesson()">
+                        <i class="fa-solid fa-chevron-left"></i> <span>Bài trước</span>
+                    </button>
+                    <div class="lms-nav-counter" id="nav-lesson-counter">1/1</div>
+                    <button type="button" class="lms-nav-pill-btn lms-nav-pill-next" id="btn-next-lesson" onclick="goNextLesson()">
+                        <span>Bài tiếp theo</span> <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
                 <!-- Lesson Summary Card (Tóm tắt bài học - Matching Screenshot) -->
                 <div class="lesson-summary-box">
                     <div class="summary-header-title">
@@ -467,6 +478,31 @@
             document.getElementById('meta-lesson-title').innerText = lesson.title;
             document.getElementById('meta-lesson-duration').innerHTML = `<i class="fa-regular fa-clock me-1"></i> ${lesson.duration || '20:00'}`;
 
+            // Update dynamic lesson counter & Prev/Next buttons
+            const flatLessons = getFlatLessons();
+            const currentPos = flatLessons.findIndex(item => item.id === lesson.id);
+            const totalFlat = flatLessons.length;
+            if (currentPos !== -1 && totalFlat > 0) {
+                const posNum = currentPos + 1;
+                const topCounter = document.getElementById('topbar-lesson-counter');
+                const metaIdx = document.getElementById('meta-lesson-index');
+                const navCounter = document.getElementById('nav-lesson-counter');
+                const prevBtn = document.getElementById('btn-prev-lesson');
+                const nextBtn = document.getElementById('btn-next-lesson');
+
+                if (topCounter) topCounter.innerHTML = `<i class="fa-solid fa-play-circle text-warning me-1"></i> Bài ${posNum}/${totalFlat}`;
+                if (metaIdx) metaIdx.innerText = `Bài ${posNum}/${totalFlat}`;
+                if (navCounter) navCounter.innerText = `${posNum}/${totalFlat}`;
+                if (prevBtn) prevBtn.disabled = (currentPos <= 0);
+                if (nextBtn) nextBtn.disabled = (currentPos >= totalFlat - 1);
+            }
+
+            // Save last opened lesson for "Tiếp tục học"
+            try {
+                const { courseId } = getUrlParams();
+                localStorage.setItem(`nextgen_last_lesson_${courseId}`, lesson.id);
+            } catch (e) {}
+
             // Check video source types
             const mp4Video = document.getElementById('lms-mp4-video');
             const iframe = document.getElementById('lms-iframe');
@@ -572,6 +608,36 @@
             }
         }
 
+        // Flatten all lessons in course
+        function getFlatLessons() {
+            const list = [];
+            if (!currentCourseData || !Array.isArray(currentCourseData.modules)) return list;
+            currentCourseData.modules.forEach(mod => {
+                if (Array.isArray(mod.lessons)) {
+                    mod.lessons.forEach(l => list.push(l));
+                }
+            });
+            return list;
+        }
+
+        function goPrevLesson() {
+            const list = getFlatLessons();
+            const idx = list.findIndex(l => l.id === activeLessonId);
+            if (idx > 0) {
+                selectLesson(list[idx - 1].id, true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goNextLesson() {
+            const list = getFlatLessons();
+            const idx = list.findIndex(l => l.id === activeLessonId);
+            if (idx !== -1 && idx < list.length - 1) {
+                selectLesson(list[idx + 1].id, true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
         // Play First Free Lesson when locked video is clicked
         function playFirstFreeLesson() {
             if (!currentCourseData) return;
@@ -588,11 +654,7 @@
         // Exit classroom button
         function exitClassroom() {
             const { courseId } = getUrlParams();
-            if (courseId === 'forex-ib') {
-                window.location.href = `course.html?course=${courseId}&view=modules`;
-            } else {
-                window.location.href = `course.html?course=${courseId}`;
-            }
+            window.location.href = `course.html?course=${courseId}`;
         }
 
         // Copy Share Link

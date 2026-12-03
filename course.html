@@ -121,7 +121,7 @@
                         <div class="row g-4" id="ib-catalog-grid">
                             <!-- Left-aligned Course Card matching reference layout -->
                             <div class="col-12 col-sm-10 col-md-7 col-xl-6">
-                                <div class="ib-mycourse-card" id="ib-course-card-trigger" onclick="showIbModulesView()">
+                                <div class="ib-mycourse-card" id="ib-course-card-trigger" onclick="openIbClassroom()">
                                     <div class="ib-card-thumb">
                                         <img src="" id="ib-card-img" alt="Khóa học Nghề IB Forex">
                                         <span class="ib-badge-studying">
@@ -153,7 +153,7 @@
                                             </div>
                                         </div>
 
-                                        <button type="button" class="ib-continue-btn" onclick="event.stopPropagation(); showIbModulesView();">
+                                        <button type="button" class="ib-continue-btn" onclick="event.stopPropagation(); openIbClassroom();">
                                             <i class="fa-solid fa-book-open"></i> Tiếp tục học
                                         </button>
                                     </div>
@@ -218,8 +218,8 @@
                 </div>
                 <div class="modal-footer border-top border-secondary border-opacity-25">
                     <button type="button" class="btn btn-outline-secondary btn-sm px-3 text-white" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn-gold btn-sm px-3" data-bs-dismiss="modal" onclick="showIbModulesView()">
-                        <i class="fa-solid fa-book-open me-1"></i> Mở danh sách Module
+                    <button type="button" class="btn-gold btn-sm px-3" data-bs-dismiss="modal" onclick="openIbClassroom()">
+                        <i class="fa-solid fa-book-open me-1"></i> Tiếp tục học
                     </button>
                 </div>
             </div>
@@ -260,6 +260,18 @@
         function getViewParam() {
             const params = new URLSearchParams(window.location.search);
             return params.get('view') || '';
+        }
+
+        function openIbClassroom() {
+            const courseId = getCourseId();
+            let lastLesson = '';
+            try {
+                lastLesson = localStorage.getItem(`nextgen_last_lesson_${courseId}`) || '';
+            } catch (e) {}
+            const targetUrl = lastLesson
+                ? `learn.html?course=${courseId}&lesson=${encodeURIComponent(lastLesson)}`
+                : `learn.html?course=${courseId}`;
+            window.location.href = targetUrl;
         }
 
         function showIbModulesView(pushHistory = true) {

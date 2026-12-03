@@ -1330,6 +1330,59 @@ body.lms-body {
     }
 }
 
+/* ==========================================
+   LMS CLASSROOM PREV / NEXT NAVIGATION BAR
+   ========================================== */
+.lms-lesson-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+}
+
+.lms-nav-pill-btn {
+    background: rgba(245, 158, 11, 0.08);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 99px;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lms-nav-pill-btn:hover:not(:disabled) {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #f59e0b;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.lms-nav-pill-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #334155;
+    color: #64748b;
+    background: rgba(30, 41, 59, 0.4);
+}
+
+.lms-nav-counter {
+    color: #94a3b8;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
 
 
 
