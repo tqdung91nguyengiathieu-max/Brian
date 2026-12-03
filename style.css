@@ -1066,5 +1066,270 @@ body.lms-body {
     margin-top: 30px;
 }
 
+/* ==========================================
+   MY COURSES CARD VIEW (IB FOREX CATALOG)
+   ========================================== */
+.ib-catalog-section {
+    min-height: calc(100vh - 220px);
+    background: radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.08) 0%, rgba(11, 15, 25, 0) 55%), #0b0f19;
+    padding: 40px 0 64px;
+}
+
+.ib-catalog-header {
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+}
+
+.ib-catalog-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+.ib-catalog-subtitle {
+    font-size: 14.5px;
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+.ib-mycourse-card {
+    background: #111827;
+    border: 1px solid #263248;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.ib-mycourse-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(245, 158, 11, 0.7);
+    box-shadow: 0 18px 42px rgba(245, 158, 11, 0.14), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ib-card-thumb {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.ib-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ib-mycourse-card:hover .ib-card-thumb img {
+    transform: scale(1.04);
+}
+
+.ib-card-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 15, 25, 0.25) 0%, rgba(11, 15, 25, 0) 45%, rgba(17, 24, 39, 0.65) 100%);
+    pointer-events: none;
+}
+
+.ib-badge-studying {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.ib-badge-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    background: rgba(11, 15, 25, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ib-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.ib-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.ib-welcome-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #60a5fa;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 14px;
+}
+
+.ib-welcome-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #93c5fd;
+}
+
+.ib-video-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+
+.ib-video-meta i {
+    color: #f59e0b;
+    font-size: 14px;
+}
+
+.ib-progress-box {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+
+.ib-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.ib-progress-label {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.ib-progress-pct {
+    color: #60a5fa;
+    font-weight: 700;
+}
+
+.ib-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.ib-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    min-width: 0;
+}
+
+.ib-continue-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    margin-top: auto;
+}
+
+.ib-continue-btn:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.5);
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+.ib-back-btn {
+    background: rgba(30, 41, 59, 0.85);
+    color: #e2e8f0;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 99px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ib-back-btn:hover {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+.ib-fade-in {
+    animation: ibFadeIn 0.28s ease-out;
+}
+
+@keyframes ibFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
 
 

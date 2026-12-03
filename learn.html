@@ -530,6 +530,17 @@
                 iframe.style.display = 'block';
                 const cleanId = cleanYouTubeId(lesson.youtubeId);
                 iframe.src = `https://www.youtube.com/embed/${cleanId}?autoplay=1`;
+
+                // Track lesson progress in localStorage
+                try {
+                    const { courseId } = getUrlParams();
+                    const key = `nextgen_progress_${courseId}`;
+                    const visited = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(visited) && !visited.includes(lesson.id)) {
+                        visited.push(lesson.id);
+                        localStorage.setItem(key, JSON.stringify(visited));
+                    }
+                } catch (e) {}
             } else {
                 // Locked Paid Lesson State
                 document.getElementById('meta-badge-status').className = 'badge-locked';
@@ -577,7 +588,11 @@
         // Exit classroom button
         function exitClassroom() {
             const { courseId } = getUrlParams();
-            window.location.href = `course.html?course=${courseId}`;
+            if (courseId === 'forex-ib') {
+                window.location.href = `course.html?course=${courseId}&view=modules`;
+            } else {
+                window.location.href = `course.html?course=${courseId}`;
+            }
         }
 
         // Copy Share Link

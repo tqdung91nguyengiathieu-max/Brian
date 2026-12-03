@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi Tiết Khóa Học - Brian Forex Academy</title>
+    <title>Chi Tiết Khóa Học - NextGen Forex Academy</title>
     <!-- Google Fonts & Bootstrap 5 -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -69,34 +69,52 @@
         </div>
     </header>
 
-    <!-- Course Hero Section -->
-    <section class="py-5" style="background: linear-gradient(180deg, #111827 0%, #0b0f19 100%); border-bottom: 1px solid #1e293b;">
-        <div class="container py-4">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-7">
-                    <span class="badge bg-warning text-dark font-bold px-3 py-2 rounded-pill mb-3" id="course-hero-badge">KHÓA HỌC THỰC CHIẾN</span>
-                    <h1 class="display-5 fw-extrabold text-white mb-3" id="course-hero-title">Tên Khóa Học...</h1>
-                    <p class="lead text-secondary mb-4" id="course-hero-subtitle">Mô tả ngắn khóa học...</p>
+    <!-- IB My Courses Card View (Shown initially for Khóa IB Forex) -->
+    <section id="ib-catalog-view" class="ib-catalog-section d-none">
+        <div class="container">
+            <div class="ib-catalog-header">
+                <h1 class="ib-catalog-title">Khóa học của tôi</h1>
+                <p class="ib-catalog-subtitle">Quản lý và theo dõi tiến độ học tập</p>
+            </div>
 
-                    <div class="d-flex flex-wrap gap-4 text-secondary small mb-4">
-                        <div><i class="fa-solid fa-book-open text-warning me-1"></i> <span id="hero-total-lessons">26 Bài Giảng</span></div>
-                        <div><i class="fa-regular fa-clock text-warning me-1"></i> <span id="hero-total-duration">18 Giờ Học</span></div>
-                        <div><i class="fa-solid fa-signal text-warning me-1"></i> <span id="hero-level">Mọi Cấp Độ</span></div>
-                        <div><i class="fa-solid fa-users text-warning me-1"></i> <span id="hero-students">1,200+ Học viên</span></div>
-                    </div>
+            <div class="row g-4" id="ib-catalog-grid">
+                <!-- Left-aligned Course Card matching reference layout -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="ib-mycourse-card" id="ib-course-card-trigger" onclick="showIbModulesView()">
+                        <div class="ib-card-thumb">
+                            <img src="" id="ib-card-img" alt="Khóa học Nghề IB Forex">
+                            <span class="ib-badge-studying">
+                                <i class="fa-solid fa-fire"></i> Đang học
+                            </span>
+                            <span class="ib-badge-count" id="ib-card-top-count">0/4</span>
+                        </div>
 
-                    <div class="d-flex gap-3 flex-wrap">
-                        <a href="#" id="btn-start-learning" class="btn-gold btn-lg px-4 fs-6">
-                            <i class="fa-solid fa-play me-2"></i> Bắt Đầu Học Ngay
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="course-card-dark p-2" style="border: 2px solid #f59e0b;">
-                        <img src="" id="course-hero-img" class="rounded-3 w-100" style="height: 280px; object-fit: cover;" alt="course banner">
-                        <div class="p-3 text-center">
-                            <div class="text-warning fw-bold mb-1"><i class="fa-solid fa-box-archive me-1"></i> Đóng Gói Bài Giảng Đào Tạo Nội Bộ</div>
-                            <small class="text-secondary">Truy cập xem lại bất kỳ lúc nào • Tổng hợp tóm tắt cốt lõi</small>
+                        <div class="ib-card-body">
+                            <h2 class="ib-card-title" id="ib-card-title">Khóa Đào Tạo Nghề IB Forex Chuyên Nghiệp</h2>
+
+                            <button type="button" class="ib-welcome-btn" onclick="openWelcomeModal(event)">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>Tin nhắn chào mừng</span>
+                            </button>
+
+                            <div class="ib-video-meta">
+                                <i class="fa-solid fa-video"></i>
+                                <span id="ib-card-lesson-text">0/4 bài học</span>
+                            </div>
+
+                            <div class="ib-progress-box">
+                                <div class="ib-progress-top">
+                                    <span class="ib-progress-label">Tiến độ</span>
+                                    <span class="ib-progress-pct" id="ib-card-progress-pct">0%</span>
+                                </div>
+                                <div class="ib-progress-track">
+                                    <div class="ib-progress-fill" id="ib-card-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="ib-continue-btn" onclick="event.stopPropagation(); showIbModulesView();">
+                                <i class="fa-solid fa-book-open"></i> Tiếp tục học
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -104,44 +122,114 @@
         </div>
     </section>
 
-    <!-- Syllabus & Modules Breakdown Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row g-5">
-                
-                <!-- Main Content: Course Modules -->
-                <div class="col-lg-8">
-                    <h3 class="fw-bold text-white mb-4"><i class="fa-solid fa-list-check text-warning me-2"></i> Lộ Trình Chi Tiết Các Module</h3>
-
-                    <div id="syllabus-modules-container">
-                        <!-- Dynamically populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Right Sidebar: Highlights & Target Audience -->
-                <div class="col-lg-4">
-                    <div class="lesson-summary-box mb-4">
-                        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-bullseye text-warning me-2"></i> Đối Tượng Phù Hợp</h5>
-                        <ul class="text-secondary small mb-0 ps-3">
-                            <li class="mb-2">Trader mới muốn tiếp cận phân tích kỹ thuật chuẩn xác.</li>
-                            <li class="mb-2">Nhà giao dịch từng thua lỗ do thiếu kỷ luật quản lý vốn.</li>
-                            <li class="mb-2">IB Forex muốn nâng cấp dịch vụ và xây dựng cộng đồng bền vững.</li>
-                        </ul>
-                    </div>
-
-                    <div class="lesson-summary-box">
-                        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-award text-warning me-2"></i> Quyền Lợi Học Viên</h5>
-                        <ul class="text-secondary small mb-0 ps-3">
-                            <li class="mb-2">Học mọi lúc mọi nơi trên điện thoại & máy tính.</li>
-                            <li class="mb-2">Bộ Tóm Tắt Bài Học tổng hợp chi tiết cho từng video.</li>
-                            <li class="mb-2">Tham gia nhóm Telegram thảo luận signal & giải đáp bài tập.</li>
-                        </ul>
-                    </div>
-                </div>
-
+    <!-- Course Detail & Modules Wrapper -->
+    <div id="course-detail-wrapper">
+        <!-- Back to My Courses Bar (Only shown for IB Forex) -->
+        <div id="ib-back-bar" class="d-none pt-4" style="background: #111827;">
+            <div class="container">
+                <button type="button" class="ib-back-btn" onclick="showIbCatalogView()">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại Khóa học của tôi
+                </button>
             </div>
         </div>
-    </section>
+
+        <!-- Course Hero Section -->
+        <section class="py-5" style="background: linear-gradient(180deg, #111827 0%, #0b0f19 100%); border-bottom: 1px solid #1e293b;">
+            <div class="container py-4">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <span class="badge bg-warning text-dark font-bold px-3 py-2 rounded-pill mb-3" id="course-hero-badge">KHÓA HỌC THỰC CHIẾN</span>
+                        <h1 class="display-5 fw-extrabold text-white mb-3" id="course-hero-title">Tên Khóa Học...</h1>
+                        <p class="lead text-secondary mb-4" id="course-hero-subtitle">Mô tả ngắn khóa học...</p>
+
+                        <div class="d-flex flex-wrap gap-4 text-secondary small mb-4">
+                            <div><i class="fa-solid fa-book-open text-warning me-1"></i> <span id="hero-total-lessons">26 Bài Giảng</span></div>
+                            <div><i class="fa-regular fa-clock text-warning me-1"></i> <span id="hero-total-duration">18 Giờ Học</span></div>
+                            <div><i class="fa-solid fa-signal text-warning me-1"></i> <span id="hero-level">Mọi Cấp Độ</span></div>
+                            <div><i class="fa-solid fa-users text-warning me-1"></i> <span id="hero-students">1,200+ Học viên</span></div>
+                        </div>
+
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="#" id="btn-start-learning" class="btn-gold btn-lg px-4 fs-6">
+                                <i class="fa-solid fa-play me-2"></i> Bắt Đầu Học Ngay
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="course-card-dark p-2" style="border: 2px solid #f59e0b;">
+                            <img src="" id="course-hero-img" class="rounded-3 w-100" style="height: 280px; object-fit: cover;" alt="course banner">
+                            <div class="p-3 text-center">
+                                <div class="text-warning fw-bold mb-1"><i class="fa-solid fa-box-archive me-1"></i> Đóng Gói Bài Giảng Đào Tạo Nội Bộ</div>
+                                <small class="text-secondary">Truy cập xem lại bất kỳ lúc nào • Tổng hợp tóm tắt cốt lõi</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Syllabus & Modules Breakdown Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-5">
+                    
+                    <!-- Main Content: Course Modules -->
+                    <div class="col-lg-8">
+                        <h3 class="fw-bold text-white mb-4"><i class="fa-solid fa-list-check text-warning me-2"></i> Lộ Trình Chi Tiết Các Module</h3>
+
+                        <div id="syllabus-modules-container">
+                            <!-- Dynamically populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar: Highlights & Target Audience -->
+                    <div class="col-lg-4">
+                        <div class="lesson-summary-box mb-4">
+                            <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-bullseye text-warning me-2"></i> Đối Tượng Phù Hợp</h5>
+                            <ul class="text-secondary small mb-0 ps-3" id="sidebar-audience-list">
+                                <li class="mb-2">Trader mới muốn tiếp cận phân tích kỹ thuật chuẩn xác.</li>
+                                <li class="mb-2">Nhà giao dịch từng thua lỗ do thiếu kỷ luật quản lý vốn.</li>
+                                <li class="mb-2">IB Forex muốn nâng cấp dịch vụ và xây dựng cộng đồng bền vững.</li>
+                            </ul>
+                        </div>
+
+                        <div class="lesson-summary-box">
+                            <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-award text-warning me-2"></i> Quyền Lợi Học Viên</h5>
+                            <ul class="text-secondary small mb-0 ps-3" id="sidebar-benefits-list">
+                                <li class="mb-2">Học mọi lúc mọi nơi trên điện thoại & máy tính.</li>
+                                <li class="mb-2">Bộ Tóm Tắt Bài Học tổng hợp chi tiết cho từng video.</li>
+                                <li class="mb-2">Tham gia nhóm Telegram thảo luận signal & giải đáp bài tập.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Welcome Message Modal -->
+    <div class="modal fade" id="welcomeMessageModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-white" style="background: #111827; border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 16px;">
+                <div class="modal-header border-bottom border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold text-warning" id="welcomeModalLabel">
+                        <i class="fa-regular fa-envelope me-2"></i> Tin nhắn chào mừng
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body" id="welcome-modal-body" style="color: #cbd5e1; font-size: 14.5px; line-height: 1.7; white-space: pre-line;">
+                    Đang tải lời chào...
+                </div>
+                <div class="modal-footer border-top border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3 text-white" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn-gold btn-sm px-3" data-bs-dismiss="modal" onclick="showIbModulesView()">
+                        <i class="fa-solid fa-book-open me-1"></i> Mở danh sách Module
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="py-4" style="background-color: #0d131f; border-top: 1px solid #1e293b;">
@@ -174,6 +262,77 @@
             return params.get('course') || 'forex-trader';
         }
 
+        function getViewParam() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('view') || '';
+        }
+
+        function showIbModulesView(pushHistory = true) {
+            const catalogView = document.getElementById('ib-catalog-view');
+            const detailWrapper = document.getElementById('course-detail-wrapper');
+            const backBar = document.getElementById('ib-back-bar');
+
+            if (catalogView) catalogView.classList.add('d-none');
+            if (detailWrapper) {
+                detailWrapper.classList.remove('d-none');
+                detailWrapper.classList.remove('ib-fade-in');
+                void detailWrapper.offsetWidth;
+                detailWrapper.classList.add('ib-fade-in');
+            }
+            if (backBar) backBar.classList.remove('d-none');
+
+            if (pushHistory) {
+                const url = new URL(window.location);
+                url.searchParams.set('view', 'modules');
+                window.history.pushState({ view: 'modules' }, '', url);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showIbCatalogView(pushHistory = true) {
+            const catalogView = document.getElementById('ib-catalog-view');
+            const detailWrapper = document.getElementById('course-detail-wrapper');
+            const backBar = document.getElementById('ib-back-bar');
+
+            if (detailWrapper) detailWrapper.classList.add('d-none');
+            if (backBar) backBar.classList.add('d-none');
+            if (catalogView) {
+                catalogView.classList.remove('d-none');
+                catalogView.classList.remove('ib-fade-in');
+                void catalogView.offsetWidth;
+                catalogView.classList.add('ib-fade-in');
+            }
+
+            if (pushHistory) {
+                const url = new URL(window.location);
+                url.searchParams.delete('view');
+                window.history.pushState({ view: 'catalog' }, '', url);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openWelcomeModal(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const modalEl = document.getElementById('welcomeMessageModal');
+            if (modalEl && typeof bootstrap !== 'undefined') {
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            if (getCourseId() === 'forex-ib') {
+                if (getViewParam() === 'modules') {
+                    showIbModulesView(false);
+                } else {
+                    showIbCatalogView(false);
+                }
+            }
+        });
+
         async function renderCourseDetail() {
             const courseId = getCourseId();
 
@@ -187,6 +346,13 @@
                 const mobIb = document.getElementById('mobile-link-ib');
                 if (navIb) navIb.classList.add('active');
                 if (mobIb) mobIb.classList.add('active');
+
+                // Set initial view for IB Forex (Card Catalog first unless ?view=modules)
+                if (getViewParam() === 'modules') {
+                    showIbModulesView(false);
+                } else {
+                    showIbCatalogView(false);
+                }
             }
 
             try {
@@ -194,10 +360,74 @@
                 if (!res.ok) throw new Error("Course not found");
                 const course = await res.json();
 
+                document.title = `${course.title} - NextGen Forex Academy`;
+
+                // Count actual lessons across all modules
+                let actualLessonCount = 0;
+                const allLessonIds = [];
+                if (Array.isArray(course.modules)) {
+                    course.modules.forEach(m => {
+                        if (Array.isArray(m.lessons)) {
+                            actualLessonCount += m.lessons.length;
+                            m.lessons.forEach(l => allLessonIds.push(l.id));
+                        }
+                    });
+                }
+                const displayTotalLessons = actualLessonCount || course.totalLessons || 0;
+
+                // Populate IB Catalog Card if course is forex-ib
+                if (courseId === 'forex-ib') {
+                    let completedIds = [];
+                    try {
+                        completedIds = JSON.parse(localStorage.getItem(`nextgen_progress_${courseId}`) || '[]');
+                        if (!Array.isArray(completedIds)) completedIds = [];
+                    } catch (e) {
+                        completedIds = [];
+                    }
+                    const validCompleted = completedIds.filter(id => allLessonIds.includes(id)).length;
+                    const progressPct = displayTotalLessons > 0 ? Math.round((validCompleted / displayTotalLessons) * 100) : 0;
+
+                    const ibImg = document.getElementById('ib-card-img');
+                    const ibTitle = document.getElementById('ib-card-title');
+                    const ibTopCount = document.getElementById('ib-card-top-count');
+                    const ibLessonText = document.getElementById('ib-card-lesson-text');
+                    const ibPct = document.getElementById('ib-card-progress-pct');
+                    const ibBar = document.getElementById('ib-card-progress-bar');
+                    const welcomeBody = document.getElementById('welcome-modal-body');
+
+                    if (ibImg) ibImg.src = course.image;
+                    if (ibTitle) ibTitle.innerText = course.title;
+                    if (ibTopCount) ibTopCount.innerText = `${validCompleted}/${displayTotalLessons}`;
+                    if (ibLessonText) ibLessonText.innerText = `${validCompleted}/${displayTotalLessons} bài học`;
+                    if (ibPct) ibPct.innerText = `${progressPct}%`;
+                    if (ibBar) ibBar.style.width = `${progressPct}%`;
+                    if (welcomeBody) {
+                        welcomeBody.innerText = course.welcomeMessage || 'Chào mừng anh/chị em IB & đối tác đồng hành đến với hệ thống đóng gói bài giảng đào tạo nội bộ NextGen Forex Academy!';
+                    }
+
+                    // Update right sidebar for IB audience
+                    const audienceEl = document.getElementById('sidebar-audience-list');
+                    const benefitsEl = document.getElementById('sidebar-benefits-list');
+                    if (audienceEl) {
+                        audienceEl.innerHTML = `
+                            <li class="mb-2">Anh/chị em mới tìm hiểu định hướng nghề IB Forex bài bản.</li>
+                            <li class="mb-2">IB & Leader muốn chuẩn hóa quy trình chia sẻ giá trị và xây dựng thương hiệu cá nhân.</li>
+                            <li class="mb-2">Đối tác đồng hành cùng team muốn quản trị hệ thống và hỗ trợ khách hàng bền vững.</li>
+                        `;
+                    }
+                    if (benefitsEl) {
+                        benefitsEl.innerHTML = `
+                            <li class="mb-2">Học mọi lúc mọi nơi mượt mà trên điện thoại & máy tính.</li>
+                            <li class="mb-2">Toàn bộ quy trình & tóm tắt bài học đóng gói chi tiết từng bước.</li>
+                            <li class="mb-2">Cập nhật liên tục kinh nghiệm triển khai thực tế từ đội ngũ NextGen.</li>
+                        `;
+                    }
+                }
+
                 document.getElementById('course-hero-badge').innerText = course.badge || 'KHÓA HỌC THỰC CHIẾN';
                 document.getElementById('course-hero-title').innerText = course.title;
                 document.getElementById('course-hero-subtitle').innerText = course.subtitle;
-                document.getElementById('hero-total-lessons').innerText = `${course.totalLessons || 20} Bài Giảng`;
+                document.getElementById('hero-total-lessons').innerText = `${course.totalLessons || displayTotalLessons} Bài Giảng`;
                 document.getElementById('hero-total-duration').innerText = course.totalDuration || '15 Giờ';
                 document.getElementById('hero-level').innerText = course.level || 'Cơ Bản Đến Nâng Cao';
                 document.getElementById('hero-students').innerText = course.studentsCount || '1,000+ Học viên';
