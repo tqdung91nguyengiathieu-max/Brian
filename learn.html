@@ -50,7 +50,7 @@
                 <!-- Video Player Container -->
                 <div class="video-player-wrapper" id="video-player-container">
                     <iframe id="lms-iframe" src="" title="Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <video id="lms-mp4-video" controls class="w-100 h-100" style="position: absolute; top:0; left:0; object-fit: contain; background: #000; display: none; z-index: 5;"></video>
+                    <video id="lms-mp4-video" controls playsinline preload="metadata" class="w-100 h-100" style="position: absolute; top:0; left:0; object-fit: contain; background: #000; display: none; z-index: 5;"></video>
                     
                     <!-- Locked Overlay (Displayed for paid/locked lessons) -->
                     <div class="locked-video-overlay" id="locked-overlay" style="display: none;">
@@ -515,6 +515,7 @@
                 document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-unlock"></i> ĐÃ MỞ KHÓA`;
                 
                 lockedOverlay.style.display = 'none';
+                pendingOverlay.style.display = 'none';
                 iframe.style.display = 'none';
                 iframe.src = '';
 
@@ -527,9 +528,21 @@
                     document.getElementById('pending-lesson-title').innerText = lesson.title;
                 };
 
+                mp4Video.poster = lesson.banner || '';
                 mp4Video.style.display = 'block';
                 mp4Video.src = lesson.videoUrl;
                 mp4Video.play().catch(e => console.log('Autoplay handled:', e));
+
+                // Track lesson progress in localStorage
+                try {
+                    const { courseId } = getUrlParams();
+                    const key = `nextgen_progress_${courseId}`;
+                    const visited = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(visited) && !visited.includes(lesson.id)) {
+                        visited.push(lesson.id);
+                        localStorage.setItem(key, JSON.stringify(visited));
+                    }
+                } catch (e) {}
 
             } else if (lesson.isPending || (!lesson.youtubeId && !lesson.videoUrl) || (lesson.duration && lesson.duration.includes('Chờ upload'))) {
                 // Pending Upload State

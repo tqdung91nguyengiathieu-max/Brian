@@ -1,6 +1,8 @@
 # Ignore large video files in assets
 assets/videos/*.mp4
+!assets/videos/ib-*.mp4
 *.mp4
+!assets/videos/ib-*.mp4
 *.m4a
 
 # Node modules & OS junk

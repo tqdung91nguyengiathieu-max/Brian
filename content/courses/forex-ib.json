@@ -15,15 +15,18 @@
   "modules": [
     {
       "moduleIndex": 1,
-      "title": "Mở đầu: Định Hướng Nghề IB Forex Trong Kỷ Nguyên Mới",
+      "title": "Mở đầu: Giới Thiệu Tổng Quan & Hướng Dẫn Sử Dụng",
       "lessons": [
         {
           "id": "ib-1-1",
-          "title": "Tổng Quan Nghề IB Forex: Cơ Hội & Sự Thật Cần Biết",
-          "youtubeId": "OLGOzdNUjYw",
-          "isFree": false,
-          "duration": "18:45",
-          "summaryMarkdown": "### Mục tiêu bài học\nHiểu đúng bản chất của nghề IB (Introducing Broker), tư duy trao giá trị để xây dựng sự nghiệp uy tín lâu dài.\n\n### Nội dung trọng tâm:\n* **Sự khác biệt** giữa IB giá trị thực và IB chèo kéo chốt lệnh ngắn hạn.\n* **Mô hình thu nhập** của IB: Hoa hồng phí giao dịch (Rebate), Phân chia doanh thu (Revenue Share).\n* **Định hướng đạo đức nghề nghiệp** giúp tạo niềm tin tuyệt đối với học viên & khách hàng."
+          "title": "Giới Thiệu Tổng Quan & Hướng Dẫn Sử Dụng",
+          "banner": "/assets/images/uploads/ib-gioi-thieu-tong-quan.jpg",
+          "youtubeId": "",
+          "videoUrl": "/assets/videos/ib-gioi-thieu-tong-quan.mp4",
+          "isPending": false,
+          "isFree": true,
+          "duration": "14:21",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài học\nGiới thiệu tổng quan lộ trình đào tạo nghề IB & hướng dẫn cách học hiệu quả trên hệ thống đóng gói bài giảng nội bộ.\n\n### 💡 Nội dung trọng tâm:\n* **Tổng quan chương trình:** Nắm rõ bản đồ các học phần từ tư duy nền tảng, xây dựng kênh thương hiệu cá nhân đến quy trình đồng hành bền vững cùng cộng đồng.\n* **Hướng dẫn sử dụng phòng học:** Cách theo dõi tiến độ học tập, xem lại tóm tắt cốt lõi dưới mỗi video và áp dụng thực tế từng bước.\n* **Định hướng làm nghề bền vững:** Tư duy trao giá trị thực tế và xây dựng uy tín lâu dài cho anh/chị em IB & đối tác."
         }
       ]
     },
