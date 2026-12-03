@@ -20,7 +20,7 @@
         {
           "id": "ib-1-1",
           "title": "Giới Thiệu Tổng Quan & Hướng Dẫn Sử Dụng",
-          "banner": "/assets/images/uploads/ib-gioi-thieu-tong-quan.jpg",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "videoUrl": "/assets/videos/ib-gioi-thieu-tong-quan.mp4",
           "isPending": false,
@@ -37,6 +37,7 @@
         {
           "id": "ib-2-1",
           "title": "Chiến Lược Xây Kênh Telegram & Fanpage Thu Hút 10.000+ Trader",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "2LYNDduF8Ko",
           "isFree": false,
           "duration": "26:10",
@@ -45,6 +46,7 @@
         {
           "id": "ib-2-2",
           "title": "Tạo Phễu Dẫn Khách Hàng Tự Nhiên Không Cần Chèo Kéo",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "9X3l4EcSwNc",
           "isFree": false,
           "duration": "22:50",
@@ -59,6 +61,7 @@
         {
           "id": "ib-3-1",
           "title": "Nghệ Thuật Tư Vấn & Đồng Hành Cùng Trader Nhỏ Lẻ",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "OLGOzdNUjYw",
           "isFree": false,
           "duration": "29:15",
