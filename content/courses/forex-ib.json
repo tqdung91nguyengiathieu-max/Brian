@@ -36,12 +36,14 @@
       "lessons": [
         {
           "id": "ib-2-1",
-          "title": "Chiến Lược Xây Kênh Telegram & Fanpage Thu Hút 10.000+ Trader",
+          "title": "KOC Tài Chính Số - Module 1",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
-          "youtubeId": "2LYNDduF8Ko",
-          "isFree": false,
-          "duration": "26:10",
-          "summaryMarkdown": "### Mục tiêu bài học\nHướng dẫn xây dựng kênh thông tin Signal & Kiến thức có tỷ lệ tương tác cao.\n\n### Nội dung chính:\n* Cấu trúc bài đăng chuẩn giúp xây dựng vị thế chuyên gia.\n* Cách thiết lập Bot Telegram tự động hóa quản lý thành viên."
+          "driveId": "1v0G6UrsGh_xDh9Be-6Ndp6J5HyAtuXKS",
+          "youtubeId": "",
+          "isPending": false,
+          "isFree": true,
+          "duration": "Module 1",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài học — KOC Tài Chính Số (Module 1)\nNắm vững tư duy nền tảng, định vị vai trò KOC Tài Chính Số và cách xây dựng thương hiệu cá nhân bền vững trong cộng đồng.\n\n### 💡 Nội dung trọng tâm:\n* **Định vị đúng vai trò:** Hiểu rõ bản chất công việc chia sẻ giá trị thực tế, đồng hành cùng khách hàng và đối tác lâu dài.\n* **Xây dựng nền tảng kênh cá nhân:** Cách tạo dựng uy tín, nội dung thu hút tự nhiên mà không cần chèo kéo.\n* **Ứng dụng thực tế:** Từng bước áp dụng quy trình vào công việc hàng ngày để tạo nguồn thu nhập thứ 2 ổn định."
         },
         {
           "id": "ib-2-2",

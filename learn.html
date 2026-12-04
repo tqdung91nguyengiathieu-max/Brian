@@ -211,6 +211,13 @@
             return (match && match[2].length === 11) ? match[2] : urlOrId.trim();
         }
 
+        // Helper: Extract Google Drive File ID from link or raw ID
+        function cleanDriveId(urlOrId) {
+            if (!urlOrId) return '';
+            const match = urlOrId.match(/\/d\/([a-zA-Z0-9_-]+)/) || urlOrId.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : urlOrId.trim();
+        }
+
         // Find lesson object by ID
         function findLessonById(id) {
             if (!currentCourseData) return null;
@@ -544,7 +551,33 @@
                     }
                 } catch (e) {}
 
-            } else if (lesson.isPending || (!lesson.youtubeId && !lesson.videoUrl) || (lesson.duration && lesson.duration.includes('Chờ upload'))) {
+            } else if (lesson.driveId && lesson.isFree) {
+                // Google Drive Embedded Video Player
+                document.getElementById('meta-badge-status').className = 'badge-free';
+                document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-unlock"></i> ĐÃ MỞ KHÓA`;
+
+                lockedOverlay.style.display = 'none';
+                pendingOverlay.style.display = 'none';
+                mp4Video.style.display = 'none';
+                if (mp4Video.pause) mp4Video.pause();
+                mp4Video.src = '';
+
+                const gdriveId = cleanDriveId(lesson.driveId);
+                iframe.style.display = 'block';
+                iframe.src = `https://drive.google.com/file/d/${gdriveId}/preview`;
+
+                // Track lesson progress in localStorage
+                try {
+                    const { courseId } = getUrlParams();
+                    const key = `nextgen_progress_${courseId}`;
+                    const visited = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(visited) && !visited.includes(lesson.id)) {
+                        visited.push(lesson.id);
+                        localStorage.setItem(key, JSON.stringify(visited));
+                    }
+                } catch (e) {}
+
+            } else if (lesson.isPending || (!lesson.youtubeId && !lesson.videoUrl && !lesson.driveId) || (lesson.duration && lesson.duration.includes('Chờ upload'))) {
                 // Pending Upload State
                 document.getElementById('meta-badge-status').className = 'badge bg-warning text-dark font-bold px-2 py-1';
                 document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-clock me-1"></i> CHỜ UPLOAD VIDEO`;
