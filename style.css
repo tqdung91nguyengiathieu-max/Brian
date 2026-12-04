@@ -557,10 +557,11 @@ body.lms-body {
 }
 
 .module-title-text {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f8fafc;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #ffffff;
     margin-left: 12px;
+    line-height: 1.35;
     flex-grow: 1;
 }
 
@@ -569,7 +570,9 @@ body.lms-body {
     color: #94a3b8;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .module-accordion-body {
@@ -622,12 +625,13 @@ body.lms-body {
 }
 
 .video-item-thumb {
-    width: 64px;
-    height: 38px;
-    border-radius: 6px;
+    width: 96px;
+    height: 56px;
+    border-radius: 7px;
     object-fit: cover;
     flex-shrink: 0;
     background-color: #0b0f19;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .video-item-details {
@@ -636,9 +640,9 @@ body.lms-body {
 }
 
 .video-item-title {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    color: #e2e8f0;
+    color: #cbd5e1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
