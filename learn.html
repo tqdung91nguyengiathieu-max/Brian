@@ -248,18 +248,11 @@
                 });
                 document.getElementById('topbar-lesson-counter').innerHTML = `<i class="fa-solid fa-play-circle text-warning me-1"></i> Tổng ${totalVideos} Bài Giảng`;
 
-                // Determine active Module filter
+                // Determine active Module filter (default to 'all' so all modules stay visible)
                 if (moduleParam) {
                     currentModuleFilter = moduleParam === 'all' ? 'all' : parseInt(moduleParam, 10);
-                } else if (lessonId) {
-                    const found = findLessonById(lessonId);
-                    if (found && found.moduleIndex !== undefined) {
-                        currentModuleFilter = found.moduleIndex + 1; // 1-based index
-                    } else {
-                        currentModuleFilter = 'all';
-                    }
                 } else {
-                    currentModuleFilter = 1; // Default to Module 1 if neither module nor lesson specified
+                    currentModuleFilter = 'all';
                 }
 
                 // Populate Dropdown
