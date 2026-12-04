@@ -8,17 +8,17 @@
   "level": "Dành Cho IB & Leader Cộng Đồng",
   "studentsCount": "680+ IB & Agency",
   "rating": "5.0/5.0",
-  "totalLessons": 4,
-  "totalDuration": "1 giờ 37 phút",
-  "welcomeMessage": "Chào mừng anh/chị em IB & đối tác đồng hành đến với khu vực lưu trữ bài giảng đào tạo nghề IB của NextGen Forex Academy!\n\nToàn bộ nội dung trong khóa học này được team đóng gói từ kinh nghiệm thực tế triển khai cộng đồng, giúp anh/chị em nắm rõ bản chất nghề IB, xây dựng thương hiệu cá nhân bền vững và đồng hành chuẩn mực cùng khách hàng.\n\nHãy bấm 'Tiếp tục học' để mở danh sách các Module chi tiết bên trong nhé!",
-  "description": "Đóng gói quy trình từ A-Z giúp anh em đối tác làm chủ nghề IB Forex: định vị thương hiệu cá nhân, thu hút khách hàng tiềm năng tự nhiên, xây dựng đội ngũ và đồng hành bền vững cùng cộng đồng.",
+  "totalLessons": 15,
+  "totalDuration": "Đang cập nhật",
+  "welcomeMessage": "Chào mừng anh/chị em IB & đối tác đồng hành đến với khu vực lưu trữ bài giảng khóa KOC Tài Chính Số - Nguồn Thu Thứ 2 Cho Người Đi Làm!\n\nToàn bộ nội dung trong khóa học này được team đóng gói theo lộ trình từng Module từ Tư duy nền tảng, Công thức thực hành đến Kiếm khách và Giữ khách bền vững.\n\nHãy bấm 'Tiếp tục học' để mở phòng học và theo dõi từng bài giảng nhé!",
+  "description": "Đóng gói quy trình từ A-Z giúp anh em đối tác làm chủ nghề KOC Tài Chính Số: khai mở tư duy định vị bản thân, thu hút khách hàng tự nhiên và giữ chân cộng đồng bền vững.",
   "modules": [
     {
       "moduleIndex": 1,
       "title": "Mở đầu: Giới Thiệu Tổng Quan & Hướng Dẫn Sử Dụng",
       "lessons": [
         {
-          "id": "ib-1-1",
+          "id": "ib-0-1",
           "title": "Giới Thiệu Tổng Quan & Hướng Dẫn Sử Dụng",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
@@ -26,48 +26,172 @@
           "isPending": false,
           "isFree": true,
           "duration": "14:21",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài học\nGiới thiệu tổng quan lộ trình đào tạo nghề IB & hướng dẫn cách học hiệu quả trên hệ thống đóng gói bài giảng nội bộ.\n\n### 💡 Nội dung trọng tâm:\n* **Tổng quan chương trình:** Nắm rõ bản đồ các học phần từ tư duy nền tảng, xây dựng kênh thương hiệu cá nhân đến quy trình đồng hành bền vững cùng cộng đồng.\n* **Hướng dẫn sử dụng phòng học:** Cách theo dõi tiến độ học tập, xem lại tóm tắt cốt lõi dưới mỗi video và áp dụng thực tế từng bước.\n* **Định hướng làm nghề bền vững:** Tư duy trao giá trị thực tế và xây dựng uy tín lâu dài cho anh/chị em IB & đối tác."
+          "summaryMarkdown": "### 🎯 Mục tiêu bài học\nGiới thiệu tổng quan lộ trình đào tạo KOC Tài Chính Số & hướng dẫn cách học hiệu quả trên hệ thống đóng gói bài giảng nội bộ.\n\n### 💡 Nội dung trọng tâm:\n* **Tổng quan chương trình:** Nắm rõ bản đồ các học phần từ tư duy nền tảng, công thức triển khai đến kỹ năng kiếm khách và giữ khách bền vững.\n* **Hướng dẫn sử dụng phòng học:** Cách theo dõi tiến độ học tập, xem lại tóm tắt cốt lõi dưới mỗi video và áp dụng thực tế từng bước."
         }
       ]
     },
     {
       "moduleIndex": 2,
-      "title": "Module 1: Xây Dựng Thương Hiệu Cá Nhân & Kênh Hút Khách",
+      "title": "Module 1: Khai Mở Tư Duy - Định Hình Vị Thế",
       "lessons": [
         {
-          "id": "ib-2-1",
-          "title": "KOC Tài Chính Số - Module 1",
+          "id": "ib-1-1",
+          "title": "1.1 - 3 Vai Trong Cuộc Chơi Tài Chính — Bạn Đang Đứng Ở Đâu?",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "driveId": "1v0G6UrsGh_xDh9Be-6Ndp6J5HyAtuXKS",
           "youtubeId": "",
           "isPending": false,
           "isFree": true,
           "duration": "Module 1",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài học — KOC Tài Chính Số (Module 1)\nNắm vững tư duy nền tảng, định vị vai trò KOC Tài Chính Số và cách xây dựng thương hiệu cá nhân bền vững trong cộng đồng.\n\n### 💡 Nội dung trọng tâm:\n* **Định vị đúng vai trò:** Hiểu rõ bản chất công việc chia sẻ giá trị thực tế, đồng hành cùng khách hàng và đối tác lâu dài.\n* **Xây dựng nền tảng kênh cá nhân:** Cách tạo dựng uy tín, nội dung thu hút tự nhiên mà không cần chèo kéo.\n* **Ứng dụng thực tế:** Từng bước áp dụng quy trình vào công việc hàng ngày để tạo nguồn thu nhập thứ 2 ổn định."
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.1\nNhận diện 3 vai trò chính trong thị trường tài chính số và xác định đúng vị thế của bản thân để đi đường dài bền vững."
         },
         {
-          "id": "ib-2-2",
-          "title": "Tạo Phễu Dẫn Khách Hàng Tự Nhiên Không Cần Chèo Kéo",
+          "id": "ib-1-2",
+          "title": "1.2 - Hiểu Rõ Nguồn Thu Nhập Để An Tâm Làm Nghề",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
-          "youtubeId": "9X3l4EcSwNc",
-          "isFree": false,
-          "duration": "22:50",
-          "summaryMarkdown": "### Mục tiêu bài học\nThiết lập phễu quà tặng kiến thức, tài liệu trade chuẩn hóa để thu hút nhà đầu tư chất lượng."
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.2\nHiểu rõ cơ chế dòng tiền và nguồn thu nhập thụ động bền vững của người làm KOC Tài Chính Số."
+        },
+        {
+          "id": "ib-1-3",
+          "title": "1.3 - Vì Sao KOC Tài Chính Số Được Xem Là Nghề Thịnh Vượng?",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.3\nPhân tích lợi thế dài hạn của mô hình KOC Tài Chính Số không bỏ vốn lớn, không cược lệnh."
+        },
+        {
+          "id": "ib-1-4",
+          "title": "1.4 - Tài Chính Số, 4 Thị Trường — Đâu Là Sân Chơi Phù Hợp Với Bạn?",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.4\nSo sánh đặc điểm 4 thị trường tài chính phổ biến để chọn đúng sân chơi phù hợp với năng lực và thời gian của bạn."
+        },
+        {
+          "id": "ib-1-5",
+          "title": "1.5 - Bộ Quy Tắc Giúp Bạn Làm Nghề Bền Vững",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.5\nBộ nguyên tắc đạo đức nghề nghiệp và kỷ luật giúp xây dựng uy tín lâu dài với cộng đồng."
+        },
+        {
+          "id": "ib-1-6",
+          "title": "1.6 - Bao Nhiêu, Trong Bao Lâu, Để Làm Gì?",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.6\nThiết lập mục tiêu thu nhập cụ thể, lộ trình thời gian rõ ràng và động lực thực thi mỗi ngày."
+        },
+        {
+          "id": "ib-1-7",
+          "title": "1.7 - Vì Sao Bạn Muốn Kiếm Tiền Mà Mãi Chưa Bắt Đầu?",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 1.7\nTháo gỡ rào cản tâm lý trì hoãn, sợ hãi và bắt tay vào hành động ngay từ hôm nay."
         }
       ]
     },
     {
       "moduleIndex": 3,
-      "title": "Module 2: Quản Trị Hệ Thống & Giữ Chân Khách Hàng Bền Vững",
+      "title": "Module 2: Công Thức 5 Wave",
+      "lessons": [
+        {
+          "id": "ib-2-1",
+          "title": "2.1 - Tổng Quan Công Thức 5 Wave",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 2.1\nGiới thiệu chi tiết công thức triển khai nội dung và hệ thống theo 5 bước chuẩn hóa."
+        },
+        {
+          "id": "ib-2-2",
+          "title": "2.2 - Ứng Dụng Công Thức Vào Thực Tế",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 2.2\nThực hành áp dụng công thức từng bước vào kênh cá nhân."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 4,
+      "title": "Module 3: Kiếm Khách",
       "lessons": [
         {
           "id": "ib-3-1",
-          "title": "Nghệ Thuật Tư Vấn & Đồng Hành Cùng Trader Nhỏ Lẻ",
+          "title": "3.1 - Chiến Lược Thu Hút Khách Hàng Tự Nhiên",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
-          "youtubeId": "OLGOzdNUjYw",
-          "isFree": false,
-          "duration": "29:15",
-          "summaryMarkdown": "### Mục tiêu bài học\nQuy trình hỗ trợ giải đáp thắc mắc, quản lý tâm lý cho nhà đầu tư trong hệ thống."
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.1\nCách thu hút khách hàng tiềm năng tự nhiên thông qua chia sẻ giá trị."
+        },
+        {
+          "id": "ib-3-2",
+          "title": "3.2 - Xây Dựng Phễu & Chuyển Đổi Hiệu Quả",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.2\nQuy trình dẫn dắt và chuyển đổi khách hàng không cần chèo kéo."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 5,
+      "title": "Module 4: Giữ Khách",
+      "lessons": [
+        {
+          "id": "ib-4-1",
+          "title": "4.1 - Nghệ Thuật Đồng Hành & Chăm Sóc Cộng Đồng",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.1\nQuy trình đồng hành, giải đáp và giữ chân khách hàng gắn bó lâu dài."
+        },
+        {
+          "id": "ib-4-2",
+          "title": "4.2 - Quản Trị Hệ Thống & Hỗ Trợ Khách Hàng Bền Vững",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.2\nCách vận hành cộng đồng chuyên nghiệp và nhân bản đội ngũ."
+        },
+        {
+          "id": "ib-4-3",
+          "title": "4.3 - Tổng Kết Lộ Trình & Kế Hoạch Hành Động",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": true,
+          "duration": "Chờ upload video",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.3\nTổng hợp toàn bộ quy trình và checklist hành động hàng tuần."
         }
       ]
     }
