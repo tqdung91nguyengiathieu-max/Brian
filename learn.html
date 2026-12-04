@@ -470,6 +470,7 @@
             // Update Breadcrumb & Metadata
             document.getElementById('topbar-lesson-breadcrumb').innerText = `${module.title} • ${lesson.title}`;
             document.getElementById('meta-lesson-title').innerText = lesson.title;
+            document.getElementById('meta-lesson-desc').innerText = module.title;
             document.getElementById('meta-lesson-duration').innerHTML = `<i class="fa-regular fa-clock me-1"></i> ${lesson.duration || '20:00'}`;
 
             // Update dynamic lesson counter & Prev/Next buttons
@@ -503,6 +504,15 @@
             const lockedOverlay = document.getElementById('locked-overlay');
             const pendingOverlay = document.getElementById('pending-overlay');
 
+            // Helper: cleanly stop & reset MP4 player without triggering spurious onerror
+            function clearMp4Player() {
+                mp4Video.onerror = null;
+                mp4Video.style.display = 'none';
+                if (mp4Video.pause) mp4Video.pause();
+                mp4Video.removeAttribute('src');
+                mp4Video.load();
+            }
+
             if (lesson.videoUrl) {
                 // Local / Direct MP4 Video Player
                 document.getElementById('meta-badge-status').className = 'badge-free';
@@ -513,7 +523,9 @@
                 iframe.style.display = 'none';
                 iframe.src = '';
 
+                const expectedLessonId = lesson.id;
                 mp4Video.onerror = function() {
+                    if (activeLessonId !== expectedLessonId) return;
                     console.warn("Video file not found on live online server.");
                     mp4Video.style.display = 'none';
                     pendingOverlay.style.display = 'flex';
@@ -545,9 +557,7 @@
 
                 lockedOverlay.style.display = 'none';
                 pendingOverlay.style.display = 'none';
-                mp4Video.style.display = 'none';
-                if (mp4Video.pause) mp4Video.pause();
-                mp4Video.src = '';
+                clearMp4Player();
 
                 const gdriveId = cleanDriveId(lesson.driveId);
                 iframe.style.display = 'block';
@@ -570,9 +580,7 @@
                 document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-clock me-1"></i> CHỜ UPLOAD VIDEO`;
                 
                 lockedOverlay.style.display = 'none';
-                mp4Video.style.display = 'none';
-                if (mp4Video.pause) mp4Video.pause();
-                mp4Video.src = '';
+                clearMp4Player();
                 
                 pendingOverlay.style.display = 'flex';
                 
@@ -592,9 +600,7 @@
                 
                 lockedOverlay.style.display = 'none';
                 pendingOverlay.style.display = 'none';
-                mp4Video.style.display = 'none';
-                if (mp4Video.pause) mp4Video.pause();
-                mp4Video.src = '';
+                clearMp4Player();
 
                 iframe.style.display = 'block';
                 const cleanId = cleanYouTubeId(lesson.youtubeId);
@@ -616,9 +622,7 @@
                 document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-lock"></i> Khóa Nâng Cao`;
                 
                 pendingOverlay.style.display = 'none';
-                mp4Video.style.display = 'none';
-                if (mp4Video.pause) mp4Video.pause();
-                mp4Video.src = '';
+                clearMp4Player();
 
                 lockedOverlay.style.display = 'flex';
                 
