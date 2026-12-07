@@ -34,7 +34,7 @@
             <div class="text-secondary small d-none d-md-block" id="topbar-lesson-counter">
                 <i class="fa-solid fa-play-circle text-warning me-1"></i> Bài 0/0
             </div>
-            <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+            <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3 text-nowrap flex-shrink-0">
                 <i class="fa-solid fa-house me-1"></i> Trang chủ
             </a>
         </div>
@@ -456,6 +456,9 @@
                     url.searchParams.set('module', currentModuleFilter);
                 }
                 window.history.pushState({}, '', url);
+                if (window.innerWidth < 992) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             }
 
             // Highlight active playlist item

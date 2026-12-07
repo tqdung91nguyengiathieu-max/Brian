@@ -1387,6 +1387,172 @@ body.lms-body {
     letter-spacing: 0.5px;
 }
 
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE (LMS CLASSROOM)
+   ========================================== */
+@media (max-width: 991.98px) {
+    .lms-container {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .lms-topbar {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .lms-close-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .lms-topbar-title {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .lms-topbar-subtitle {
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: calc(100vw - 175px);
+    }
+
+    .lms-container {
+        padding: 12px;
+    }
+
+    .video-player-wrapper {
+        border-radius: 10px;
+    }
+
+    .pending-video-overlay,
+    .locked-video-overlay {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .pending-icon-pulse,
+    .locked-icon-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .pending-video-overlay h3,
+    .locked-video-overlay h4 {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .pending-video-overlay p,
+    .locked-video-overlay p {
+        font-size: 11px !important;
+        margin-bottom: 6px !important;
+        line-height: 1.35 !important;
+    }
+
+    .pending-video-overlay .badge {
+        font-size: 9.5px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .pending-progress-bar-container {
+        margin: 4px 0 !important;
+    }
+
+    .lesson-meta-card {
+        padding: 16px;
+        margin-top: 12px;
+        border-radius: 10px;
+    }
+
+    .lesson-meta-title {
+        font-size: 17px;
+        line-height: 1.35;
+        margin-bottom: 8px;
+    }
+
+    .lesson-progress-box {
+        padding: 10px 12px;
+        font-size: 12.5px;
+        margin-top: 12px;
+    }
+
+    .lms-lesson-nav-bar {
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        gap: 8px;
+    }
+
+    .lms-nav-pill-btn {
+        padding: 7px 12px;
+        font-size: 12.5px;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .lms-nav-counter {
+        font-size: 12.5px;
+    }
+
+    .lesson-summary-box {
+        padding: 18px 16px;
+        margin-top: 14px;
+        border-radius: 10px;
+    }
+
+    .summary-header-title {
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
+
+    .summary-content {
+        font-size: 14px;
+        line-height: 1.7;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    .playlist-sidebar-header {
+        padding: 14px 16px;
+    }
+
+    .module-accordion-header {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .module-title-text {
+        font-size: 14px;
+        margin-left: 8px;
+    }
+
+    .playlist-video-item {
+        padding: 8px 10px;
+        gap: 10px;
+    }
+
+    .video-item-thumb {
+        width: 82px;
+        height: 48px;
+    }
+
+    .video-item-title {
+        font-size: 12.5px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
 
 
 
