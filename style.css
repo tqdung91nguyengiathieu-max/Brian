@@ -486,7 +486,7 @@ body.lms-body {
     border: 1px solid #1e293b;
     border-radius: 12px;
     overflow: hidden;
-    height: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
 }
@@ -513,8 +513,8 @@ body.lms-body {
 }
 
 .playlist-scroll-area {
-    overflow-y: auto;
-    max-height: 750px;
+    overflow-y: visible;
+    max-height: none;
     padding: 12px;
 }
 
