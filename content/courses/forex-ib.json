@@ -114,17 +114,18 @@
     },
     {
       "moduleIndex": 3,
-      "title": "Module 2: Công Thức 5 Wave",
+      "title": "Module 2: Công Thức 5 Ways",
       "lessons": [
         {
           "id": "ib-2-1",
-          "title": "2.1 - Tổng Quan Công Thức 5 Wave",
+          "title": "2.1 - Công Thức 5 Ways: 5 Đòn Bẩy Tăng Trưởng Lợi Nhuận Đã Được Chứng Minh",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "driveId": "1COUo9hRWQ-R-eJLezDrt-G0yF9ltYfNf",
           "youtubeId": "",
-          "isPending": true,
+          "isPending": false,
           "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 2.1\nGiới thiệu chi tiết công thức triển khai nội dung và hệ thống theo 5 bước chuẩn hóa."
+          "duration": "07:27",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 2.1\nNắm vững **Công thức 5 Ways** — mô hình 5 đòn bẩy kinh doanh kinh điển giúp lượng hóa bài toán tăng trưởng doanh thu & lợi nhuận, và hiểu cách áp dụng trực tiếp vào nghề **KOC Tài Chính Số (Trading / CFD)**.\n\n### 💡 Nội dung trọng tâm trong video:\n1. **Kinh doanh là bài toán của những con số:** Thay vì làm theo cảm tính, công thức **5 Ways** chia nhỏ bài toán tăng trưởng thành 5 đòn bẩy đo lường được:\n   * **Đòn bẩy 1 — Khách hàng tiềm năng (Leads):** Gia tăng lượng người biết đến và quan tâm thông qua các tuyến nội dung thu hút.\n   * **Đòn bẩy 2 — Tỷ lệ chuyển đổi (Conversion Rate):** Nâng cao tỷ lệ chuyển từ người quan tâm sang khách hàng thực tế *(Leads × Tỷ lệ chuyển đổi = Số lượng khách hàng)*.\n   * **Đòn bẩy 3 — Số lần giao dịch / mua lặp lại:** Tạo cơ chế, chương trình ưu đãi hoặc giá trị đồng hành để khách hàng giao dịch đều đặn và gắn bó lâu dài.\n   * **Đòn bẩy 4 — Khối lượng / Giá trị mỗi lần giao dịch:** Áp dụng chiến lược nâng cấp (upsell), combo hoặc gói quyền lợi để gia tăng khối lượng giao dịch thực tế *(Số khách hàng × Số lần mua × Giá trị đơn = Doanh thu)*.\n   * **Đòn bẩy 5 — Tối ưu chi phí & Biên lợi nhuận:** Đóng gói quy trình tinh gọn, giảm chi phí vận hành thừa để tối đa hóa lợi nhuận ròng *(Doanh thu − Chi phí = Lợi nhuận)*.\n2. **Case study minh họa thực tế từ Highlands Coffee:**\n   * **Leads:** Chọn mặt bằng 2 mặt tiền, ngã tư sầm uất đông người qua lại.\n   * **Chuyển đổi:** Tối ưu trải nghiệm (máy lạnh, wifi, bảo vệ dắt xe chu đáo).\n   * **Mua lặp lại:** Khung giờ vàng & thức uống thương hiệu độc quyền *(Phin Sữa Đá, Trà Sen Vàng...)*.\n   * **Tăng giá trị đơn (Upsell):** Gợi ý thêm 6.000đ lên size L, bán combo bánh mì + nước.\n   * **Tối ưu chi phí:** Nhập nguyên liệu quy mô lớn, đóng gói công thức chuẩn và dùng mô hình **tự phục vụ** (thẻ rung tự lấy nước)."
         },
         {
           "id": "ib-2-2",
