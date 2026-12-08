@@ -704,21 +704,26 @@ body.lms-body {
 
 .course-card-img-wrapper {
     position: relative;
-    height: 200px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: #111827;
+}
+
+.course-card-img-wrapper:has(img[src$="lop-forex-thuc-chien.jpg"])::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    background: center / cover url("assets/images/uploads/lop-forex-thuc-chien.jpg");
+    filter: blur(14px) brightness(.55);
 }
 
 .course-card-img {
+    position: relative;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
+    object-fit: contain;
 }
-
-.course-card-dark:hover .course-card-img {
-    transform: scale(1.05);
-}
-
 .course-card-badge {
     position: absolute;
     top: 14px;
