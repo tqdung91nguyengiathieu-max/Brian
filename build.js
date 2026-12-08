@@ -42,6 +42,16 @@ fs.copyFileSync(path.join(__dirname, 'course.html'), path.join(distPath, 'course
 fs.copyFileSync(path.join(__dirname, 'learn.html'), path.join(distPath, 'learn.html'));
 fs.copyFileSync(path.join(__dirname, 'style.css'), path.join(distPath, 'style.css'));
 
+const catalogPath = path.join(distPath, 'content/courses/forex-ib.json');
+const privateDir = path.join(distPath, 'content/private');
+fs.mkdirSync(privateDir, {recursive: true});
+fs.copyFileSync(catalogPath, path.join(privateDir, 'forex-ib.json'));
+const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+for (const module of catalog.modules) {
+    module.lessons = module.lessons.map(({id, title, duration, isFree, isPending}) =>
+        ({id, title, duration, isFree, isPending}));
+}
+fs.writeFileSync(catalogPath, JSON.stringify(catalog));
 // Create posts directory in dist
 const distPostsPath = path.join(distPath, 'posts');
 fs.mkdirSync(distPostsPath);
