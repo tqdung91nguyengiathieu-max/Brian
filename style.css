@@ -1390,9 +1390,82 @@ body.lms-body {
 /* ==========================================
    MOBILE & TABLET RESPONSIVE (LMS CLASSROOM)
    ========================================== */
+.mobile-playlist-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 1055;
+}
+
+.mobile-playlist-backdrop.show {
+    display: block;
+}
+
+.mobile-drawer-edge-btn {
+    position: fixed;
+    right: 0;
+    top: 52%;
+    transform: translateY(-50%);
+    z-index: 1040;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #0b0f19;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    padding: 10px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: -4px 4px 18px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+.mobile-drawer-edge-btn i {
+    writing-mode: horizontal-tb;
+    font-size: 11px;
+}
+
 @media (max-width: 991.98px) {
     .lms-container {
         padding: 16px;
+    }
+
+    .playlist-drawer-col {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(88vw, 380px);
+        max-width: 100%;
+        z-index: 1060;
+        padding: 0 !important;
+        margin: 0 !important;
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .playlist-drawer-col.open {
+        transform: translateX(0);
+    }
+
+    .playlist-drawer-col .playlist-sidebar-card {
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        border-left: 1px solid #334155;
+    }
+
+    .playlist-drawer-col .playlist-scroll-area {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: none;
     }
 }
 
@@ -1419,7 +1492,7 @@ body.lms-body {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: calc(100vw - 175px);
+        max-width: calc(100vw - 210px);
     }
 
     .lms-container {
