@@ -53,7 +53,44 @@
                 <!-- Video Player Container -->
                 <div class="video-player-wrapper" id="video-player-container">
                     <iframe id="lms-iframe" src="" title="Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <video id="lms-mp4-video" controls playsinline preload="metadata" class="w-100 h-100" style="position: absolute; top:0; left:0; object-fit: contain; background: #000; display: none; z-index: 5;"></video>
+                    <!-- Custom Video Player (no download, with quality selector) -->
+                    <div class="custom-video-shell" id="cvp-shell" oncontextmenu="return false;">
+                        <video id="lms-mp4-video" playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"></video>
+
+                        <div class="cvp-center-play" id="cvp-center-play" title="Phát"><i class="fa-solid fa-play"></i></div>
+                        <div class="cvp-spinner"><div class="spinner-border text-warning" role="status"></div></div>
+                        <div class="cvp-toast" id="cvp-toast"></div>
+
+                        <div class="cvp-controls" id="cvp-controls">
+                            <div class="cvp-progress-wrap" id="cvp-progress">
+                                <div class="cvp-progress-track">
+                                    <div class="cvp-progress-buffered" id="cvp-buffered"></div>
+                                    <div class="cvp-progress-filled" id="cvp-filled"><div class="cvp-progress-thumb"></div></div>
+                                </div>
+                                <div class="cvp-hover-time" id="cvp-hover-time">0:00</div>
+                            </div>
+                            <div class="cvp-row">
+                                <div class="cvp-left">
+                                    <button class="cvp-btn" id="cvp-play-btn" title="Phát / Tạm dừng (Space)"><i class="fa-solid fa-play"></i></button>
+                                    <button class="cvp-btn cvp-skip-btn" id="cvp-back-btn" title="Lùi 10 giây (←)"><i class="fa-solid fa-rotate-left"></i></button>
+                                    <button class="cvp-btn cvp-skip-btn" id="cvp-fwd-btn" title="Tới 10 giây (→)"><i class="fa-solid fa-rotate-right"></i></button>
+                                    <div class="cvp-volume-group">
+                                        <button class="cvp-btn" id="cvp-mute-btn" title="Tắt / bật tiếng (M)"><i class="fa-solid fa-volume-high"></i></button>
+                                        <input type="range" class="cvp-volume-slider" id="cvp-volume" min="0" max="1" step="0.05" value="1">
+                                    </div>
+                                    <span class="cvp-time" id="cvp-time">0:00 / 0:00</span>
+                                </div>
+                                <div class="cvp-right">
+                                    <div class="cvp-menu-wrap">
+                                        <button class="cvp-btn cvp-quality-pill" id="cvp-quality-btn" title="Chất lượng video"><i class="fa-solid fa-sliders"></i><span id="cvp-quality-label">HD</span></button>
+                                        <div class="cvp-menu" id="cvp-menu"></div>
+                                    </div>
+                                    <button class="cvp-btn" id="cvp-settings-btn" title="Cài đặt"><i class="fa-solid fa-gear"></i></button>
+                                    <button class="cvp-btn" id="cvp-fs-btn" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     
                     <!-- Locked Overlay (Displayed for paid/locked or upcoming lessons) -->
                     <div class="locked-video-overlay" id="locked-overlay" style="display: none;">
@@ -234,6 +271,367 @@
                 }
             }
             return null;
+        }
+
+        // ==========================================
+        // CUSTOM VIDEO PLAYER (no download + quality selector)
+        // ==========================================
+        const CVP = {
+            sources: [],          // [{label, height, src}] sorted high -> low
+            mode: 'auto',         // 'auto' or a label like '720p'
+            currentLabel: null,
+            stallTimes: [],
+            hideTimer: null,
+            menuView: null,       // null | 'main' | 'quality' | 'speed'
+            speeds: [0.75, 1, 1.25, 1.5, 1.75, 2]
+        };
+
+        function cvpEls() {
+            return {
+                shell: document.getElementById('cvp-shell'),
+                video: document.getElementById('lms-mp4-video'),
+                menu: document.getElementById('cvp-menu'),
+                playBtn: document.getElementById('cvp-play-btn'),
+                muteBtn: document.getElementById('cvp-mute-btn'),
+                volume: document.getElementById('cvp-volume'),
+                time: document.getElementById('cvp-time'),
+                filled: document.getElementById('cvp-filled'),
+                buffered: document.getElementById('cvp-buffered'),
+                progress: document.getElementById('cvp-progress'),
+                hoverTime: document.getElementById('cvp-hover-time'),
+                qLabel: document.getElementById('cvp-quality-label'),
+                fsBtn: document.getElementById('cvp-fs-btn'),
+                toast: document.getElementById('cvp-toast')
+            };
+        }
+
+        function cvpFmt(sec) {
+            if (!isFinite(sec) || sec < 0) sec = 0;
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = Math.floor(sec % 60);
+            const ss = s < 10 ? '0' + s : s;
+            if (h > 0) return `${h}:${m < 10 ? '0' + m : m}:${ss}`;
+            return `${m}:${ss}`;
+        }
+
+        function cvpToast(msg) {
+            const { toast } = cvpEls();
+            toast.innerText = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.remove('show'), 1600);
+        }
+
+        // Build list of quality sources for a lesson
+        function cvpBuildSources(lesson) {
+            let list = [];
+            if (Array.isArray(lesson.videoSources) && lesson.videoSources.length) {
+                list = lesson.videoSources.map(s => ({
+                    label: s.label,
+                    height: parseInt(s.label, 10) || 0,
+                    src: s.src
+                }));
+            } else if (lesson.videoUrl) {
+                list = [{ label: 'HD', height: 720, src: lesson.videoUrl }];
+            }
+            list.sort((a, b) => b.height - a.height);
+            return list;
+        }
+
+        // Pick best source for "Tự động" based on network
+        function cvpAutoPick() {
+            if (CVP.sources.length <= 1) return CVP.sources[0];
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            let preferLow = false;
+            if (conn) {
+                if (conn.saveData) preferLow = true;
+                if (['slow-2g', '2g', '3g'].includes(conn.effectiveType)) preferLow = true;
+                if (typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 3) preferLow = true;
+            }
+            if (CVP.autoDowngraded) preferLow = true;
+            return preferLow ? CVP.sources[CVP.sources.length - 1] : CVP.sources[0];
+        }
+
+        function cvpUpdateQualityLabel() {
+            const { qLabel } = cvpEls();
+            if (CVP.mode === 'auto') {
+                qLabel.innerText = CVP.currentLabel ? `Tự động · ${CVP.currentLabel}` : 'Tự động';
+            } else {
+                qLabel.innerText = CVP.currentLabel || CVP.mode;
+            }
+        }
+
+        // Switch the <video> src while keeping time / play state / speed
+        function cvpSetSource(source, keepPosition) {
+            const { video } = cvpEls();
+            if (!source) return;
+            const t = keepPosition ? video.currentTime : 0;
+            const wasPlaying = keepPosition ? !video.paused : true;
+            const rate = video.playbackRate || 1;
+            CVP.currentLabel = source.label;
+            cvpUpdateQualityLabel();
+            if (video.getAttribute('src') === source.src) return;
+            video.src = source.src;
+            video.playbackRate = rate;
+            const onMeta = () => {
+                video.removeEventListener('loadedmetadata', onMeta);
+                if (t > 0) { try { video.currentTime = t; } catch (e) {} }
+                video.playbackRate = rate;
+                if (wasPlaying) video.play().catch(() => {});
+            };
+            video.addEventListener('loadedmetadata', onMeta);
+            video.load();
+        }
+
+        function cvpChooseQuality(mode) {
+            CVP.mode = mode;
+            const src = mode === 'auto'
+                ? cvpAutoPick()
+                : (CVP.sources.find(s => s.label === mode) || CVP.sources[0]);
+            cvpSetSource(src, true);
+            cvpToast(mode === 'auto' ? `Chất lượng: Tự động (${src.label})` : `Chất lượng: ${src.label}`);
+            cvpCloseMenu();
+        }
+
+        // Load a lesson into the custom player
+        function cvpLoadLesson(lesson) {
+            const { shell, video } = cvpEls();
+            CVP.sources = cvpBuildSources(lesson);
+            CVP.stallTimes = [];
+            CVP.autoDowngraded = false;
+            // Always start every video at the highest available quality
+            CVP.mode = CVP.sources.length ? CVP.sources[0].label : 'auto';
+            const src = CVP.sources[0];
+            shell.style.display = 'block';
+            video.poster = lesson.banner || '';
+            CVP.currentLabel = null;
+            video.removeAttribute('src');
+            cvpSetSource(src, false);
+            cvpCloseMenu();
+            cvpShowControls();
+        }
+
+        function cvpStop() {
+            const { shell, video } = cvpEls();
+            video.onerror = null;
+            if (video.pause) video.pause();
+            video.removeAttribute('src');
+            video.load();
+            shell.style.display = 'none';
+            shell.classList.remove('is-playing', 'is-buffering');
+            cvpCloseMenu();
+        }
+
+        // ---------- Menu (quality / speed) ----------
+        function cvpCloseMenu() {
+            const { menu } = cvpEls();
+            menu.classList.remove('open');
+            CVP.menuView = null;
+        }
+
+        function cvpRenderMenu(view) {
+            const { menu, video } = cvpEls();
+            CVP.menuView = view;
+            let html = '';
+            if (view === 'main') {
+                const qText = CVP.mode === 'auto' ? `Tự động${CVP.currentLabel ? ' (' + CVP.currentLabel + ')' : ''}` : CVP.currentLabel;
+                const rate = video.playbackRate === 1 ? 'Chuẩn' : video.playbackRate + 'x';
+                html = `
+                    <button class="cvp-menu-item" data-go="quality">
+                        <span class="cvp-menu-item-left"><i class="fa-solid fa-sliders"></i> Chất lượng</span>
+                        <span class="cvp-menu-item-val">${qText} <i class="fa-solid fa-chevron-right"></i></span>
+                    </button>
+                    <button class="cvp-menu-item" data-go="speed">
+                        <span class="cvp-menu-item-left"><i class="fa-solid fa-gauge-high"></i> Tốc độ phát</span>
+                        <span class="cvp-menu-item-val">${rate} <i class="fa-solid fa-chevron-right"></i></span>
+                    </button>`;
+            } else if (view === 'quality') {
+                html = `<button class="cvp-menu-header" data-go="main"><i class="fa-solid fa-chevron-left"></i> Chất lượng video</button>`;
+                const autoPick = cvpAutoPick();
+                html += `
+                    <button class="cvp-menu-item ${CVP.mode === 'auto' ? 'active' : ''}" data-quality="auto">
+                        <span class="cvp-menu-item-left"><i class="fa-solid ${CVP.mode === 'auto' ? 'fa-check' : 'fa-wand-magic-sparkles'}"></i> Tự động</span>
+                        <span class="cvp-menu-item-val">${autoPick ? autoPick.label : ''}</span>
+                    </button>`;
+                CVP.sources.forEach((s, i) => {
+                    const active = CVP.mode === s.label;
+                    let tag = '';
+                    if (i === 0 && CVP.sources.length > 1) tag = `<span class="cvp-quality-tag">${s.height >= 1080 ? '2K' : 'HD'}</span>`;
+                    const note = (i === CVP.sources.length - 1 && CVP.sources.length > 1) ? 'Tiết kiệm data' : (i === 0 ? 'Nét nhất' : '');
+                    html += `
+                        <button class="cvp-menu-item ${active ? 'active' : ''}" data-quality="${s.label}">
+                            <span class="cvp-menu-item-left"><i class="fa-solid ${active ? 'fa-check' : 'fa-film'}"></i> ${s.label}${tag}</span>
+                            <span class="cvp-menu-item-val">${note}</span>
+                        </button>`;
+                });
+                if (CVP.sources.length <= 1) {
+                    html += `<div class="text-secondary px-2 py-1" style="font-size:11.5px;">Video này hiện chỉ có 1 chất lượng.</div>`;
+                }
+            } else if (view === 'speed') {
+                html = `<button class="cvp-menu-header" data-go="main"><i class="fa-solid fa-chevron-left"></i> Tốc độ phát</button>`;
+                CVP.speeds.forEach(sp => {
+                    const active = Math.abs(video.playbackRate - sp) < 0.01;
+                    html += `
+                        <button class="cvp-menu-item ${active ? 'active' : ''}" data-speed="${sp}">
+                            <span class="cvp-menu-item-left"><i class="fa-solid ${active ? 'fa-check' : 'fa-circle-play'}"></i> ${sp === 1 ? 'Chuẩn' : sp + 'x'}</span>
+                        </button>`;
+                });
+            }
+            menu.innerHTML = html;
+            menu.classList.add('open');
+        }
+
+        function cvpTogglePlay() {
+            const { video } = cvpEls();
+            if (video.paused || video.ended) video.play().catch(() => {});
+            else video.pause();
+        }
+
+        function cvpShowControls() {
+            const { shell, video } = cvpEls();
+            shell.classList.remove('controls-hidden');
+            clearTimeout(CVP.hideTimer);
+            CVP.hideTimer = setTimeout(() => {
+                if (!video.paused && !CVP.menuView) shell.classList.add('controls-hidden');
+            }, 2800);
+        }
+
+        function cvpToggleFullscreen() {
+            const { shell } = cvpEls();
+            const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+            if (fsEl) {
+                (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            } else if (shell.requestFullscreen) {
+                shell.requestFullscreen().catch(() => {});
+            } else if (shell.webkitRequestFullscreen) {
+                shell.webkitRequestFullscreen();
+            } else {
+                const { video } = cvpEls();
+                if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iOS Safari
+            }
+        }
+
+        function cvpInit() {
+            const els = cvpEls();
+            const { shell, video, menu, progress } = els;
+
+            // Block right-click / save on the player
+            shell.addEventListener('contextmenu', e => e.preventDefault());
+
+            video.addEventListener('click', () => { if (CVP.menuView) { cvpCloseMenu(); return; } cvpTogglePlay(); });
+            video.addEventListener('dblclick', cvpToggleFullscreen);
+            document.getElementById('cvp-center-play').addEventListener('click', cvpTogglePlay);
+            els.playBtn.addEventListener('click', cvpTogglePlay);
+            document.getElementById('cvp-back-btn').addEventListener('click', () => { video.currentTime = Math.max(0, video.currentTime - 10); });
+            document.getElementById('cvp-fwd-btn').addEventListener('click', () => { video.currentTime = Math.min(video.duration || 0, video.currentTime + 10); });
+            els.fsBtn.addEventListener('click', cvpToggleFullscreen);
+
+            els.muteBtn.addEventListener('click', () => { video.muted = !video.muted; });
+            els.volume.addEventListener('input', () => { video.volume = parseFloat(els.volume.value); video.muted = video.volume === 0; });
+
+            document.getElementById('cvp-quality-btn').addEventListener('click', e => {
+                e.stopPropagation();
+                if (CVP.menuView === 'quality') cvpCloseMenu(); else cvpRenderMenu('quality');
+            });
+            document.getElementById('cvp-settings-btn').addEventListener('click', e => {
+                e.stopPropagation();
+                if (CVP.menuView) cvpCloseMenu(); else cvpRenderMenu('main');
+            });
+            menu.addEventListener('click', e => {
+                e.stopPropagation();
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                if (btn.dataset.go) cvpRenderMenu(btn.dataset.go);
+                else if (btn.dataset.quality) cvpChooseQuality(btn.dataset.quality);
+                else if (btn.dataset.speed) {
+                    video.playbackRate = parseFloat(btn.dataset.speed);
+                    cvpToast(`Tốc độ: ${video.playbackRate === 1 ? 'Chuẩn' : video.playbackRate + 'x'}`);
+                    cvpCloseMenu();
+                }
+            });
+            document.addEventListener('click', e => {
+                if (CVP.menuView && !e.target.closest('.cvp-menu-wrap') && !e.target.closest('#cvp-settings-btn')) cvpCloseMenu();
+            });
+
+            // Video state events
+            video.addEventListener('play', () => { shell.classList.add('is-playing'); els.playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>'; cvpShowControls(); });
+            video.addEventListener('pause', () => { shell.classList.remove('is-playing'); els.playBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; cvpShowControls(); });
+            video.addEventListener('waiting', () => {
+                shell.classList.add('is-buffering');
+                // Auto mode: if video stalls 3 times within 30s, drop to lower quality
+                if (CVP.mode === 'auto' && CVP.sources.length > 1 && !CVP.autoDowngraded && video.currentTime > 1) {
+                    const now = Date.now();
+                    CVP.stallTimes = CVP.stallTimes.filter(t => now - t < 30000);
+                    CVP.stallTimes.push(now);
+                    if (CVP.stallTimes.length >= 3) {
+                        CVP.autoDowngraded = true;
+                        const low = CVP.sources[CVP.sources.length - 1];
+                        if (low.label !== CVP.currentLabel) {
+                            cvpSetSource(low, true);
+                            cvpToast(`Mạng chậm · tự chuyển sang ${low.label}`);
+                        }
+                    }
+                }
+            });
+            ['playing', 'canplay', 'seeked'].forEach(ev => video.addEventListener(ev, () => shell.classList.remove('is-buffering')));
+            video.addEventListener('timeupdate', () => {
+                const d = video.duration || 0;
+                els.filled.style.width = d ? `${(video.currentTime / d) * 100}%` : '0%';
+                els.time.innerText = `${cvpFmt(video.currentTime)} / ${cvpFmt(d)}`;
+            });
+            video.addEventListener('loadedmetadata', () => { els.time.innerText = `${cvpFmt(video.currentTime)} / ${cvpFmt(video.duration)}`; });
+            video.addEventListener('progress', () => {
+                const d = video.duration || 0;
+                if (!d || !video.buffered.length) return;
+                els.buffered.style.width = `${(video.buffered.end(video.buffered.length - 1) / d) * 100}%`;
+            });
+            video.addEventListener('volumechange', () => {
+                const icon = (video.muted || video.volume === 0) ? 'fa-volume-xmark' : (video.volume < 0.5 ? 'fa-volume-low' : 'fa-volume-high');
+                els.muteBtn.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+                els.volume.value = video.muted ? 0 : video.volume;
+            });
+            const onFs = () => {
+                const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+                els.fsBtn.innerHTML = `<i class="fa-solid ${fsEl ? 'fa-compress' : 'fa-expand'}"></i>`;
+            };
+            document.addEventListener('fullscreenchange', onFs);
+            document.addEventListener('webkitfullscreenchange', onFs);
+
+            // Seek bar (mouse + touch)
+            const seekAt = clientX => {
+                const r = progress.getBoundingClientRect();
+                const pct = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+                if (video.duration) video.currentTime = pct * video.duration;
+            };
+            let dragging = false;
+            progress.addEventListener('pointerdown', e => { dragging = true; progress.classList.add('dragging'); progress.setPointerCapture(e.pointerId); seekAt(e.clientX); });
+            progress.addEventListener('pointermove', e => {
+                const r = progress.getBoundingClientRect();
+                const pct = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+                els.hoverTime.style.display = 'block';
+                els.hoverTime.style.left = `${pct * 100}%`;
+                els.hoverTime.innerText = cvpFmt(pct * (video.duration || 0));
+                if (dragging) seekAt(e.clientX);
+            });
+            progress.addEventListener('pointerup', () => { dragging = false; progress.classList.remove('dragging'); });
+            progress.addEventListener('pointerleave', () => { els.hoverTime.style.display = 'none'; });
+
+            // Auto-hide controls
+            shell.addEventListener('mousemove', cvpShowControls);
+            shell.addEventListener('touchstart', cvpShowControls, { passive: true });
+
+            // Keyboard shortcuts (when not typing)
+            document.addEventListener('keydown', e => {
+                if (shell.style.display === 'none') return;
+                const tag = (e.target.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (e.code === 'Space' || e.key === 'k') { e.preventDefault(); cvpTogglePlay(); }
+                else if (e.key === 'ArrowLeft') { video.currentTime = Math.max(0, video.currentTime - 5); cvpShowControls(); }
+                else if (e.key === 'ArrowRight') { video.currentTime = Math.min(video.duration || 0, video.currentTime + 5); cvpShowControls(); }
+                else if (e.key === 'f' || e.key === 'F') cvpToggleFullscreen();
+                else if (e.key === 'm' || e.key === 'M') video.muted = !video.muted;
+            });
         }
 
         // Load Course JSON data
@@ -523,11 +921,7 @@
 
             // Helper: cleanly stop & reset MP4 player without triggering spurious onerror
             function clearMp4Player() {
-                mp4Video.onerror = null;
-                mp4Video.style.display = 'none';
-                if (mp4Video.pause) mp4Video.pause();
-                mp4Video.removeAttribute('src');
-                mp4Video.load();
+                cvpStop();
             }
 
             if (lesson.videoUrl) {
@@ -543,18 +937,23 @@
                 const expectedLessonId = lesson.id;
                 mp4Video.onerror = function() {
                     if (activeLessonId !== expectedLessonId) return;
+                    // If a lower-quality file is missing, fall back to the original video first
+                    const failedSrc = mp4Video.getAttribute('src');
+                    const fallback = CVP.sources.find(s => s.src !== failedSrc && s.src === lesson.videoUrl);
+                    if (failedSrc && fallback) {
+                        CVP.sources = CVP.sources.filter(s => s.src !== failedSrc);
+                        cvpSetSource(fallback, true);
+                        return;
+                    }
                     console.warn("Video file not found on live online server.");
-                    mp4Video.style.display = 'none';
+                    document.getElementById('cvp-shell').style.display = 'none';
                     pendingOverlay.style.display = 'flex';
                     const bannerBg = lesson.banner || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80';
                     pendingOverlay.style.backgroundImage = `url('${bannerBg}')`;
                     document.getElementById('pending-lesson-title').innerText = lesson.title;
                 };
 
-                mp4Video.poster = lesson.banner || '';
-                mp4Video.style.display = 'block';
-                mp4Video.src = lesson.videoUrl;
-                mp4Video.play().catch(e => console.log('Autoplay handled:', e));
+                cvpLoadLesson(lesson);
 
                 // Track lesson progress in localStorage
                 try {
@@ -747,7 +1146,7 @@
         }
 
         // Initialize on load
-        window.addEventListener('DOMContentLoaded', loadClassroom);
+        window.addEventListener('DOMContentLoaded', () => { cvpInit(); loadClassroom(); });
 
         // Secret Admin Shortcut: Triple Click Logo
         let secretLogoClicks = 0;
