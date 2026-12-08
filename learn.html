@@ -55,21 +55,18 @@
                     <iframe id="lms-iframe" src="" title="Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <video id="lms-mp4-video" controls playsinline preload="metadata" class="w-100 h-100" style="position: absolute; top:0; left:0; object-fit: contain; background: #000; display: none; z-index: 5;"></video>
                     
-                    <!-- Locked Overlay (Displayed for paid/locked lessons) -->
+                    <!-- Locked Overlay (Displayed for paid/locked or upcoming lessons) -->
                     <div class="locked-video-overlay" id="locked-overlay" style="display: none;">
-                        <div class="locked-icon-circle">
-                            <i class="fa-solid fa-lock"></i>
+                        <div class="locked-icon-circle" style="background: rgba(239, 68, 68, 0.16); border: 2px solid #ff4d4f; color: #ff4d4f;">
+                            <i class="fa-solid fa-key" style="color: #ff4d4f;"></i>
                         </div>
-                        <h4 class="text-white fw-bold mb-2">Bài Học Nâng Cao Đang Bị Khóa</h4>
-                        <p class="text-secondary small mb-4" style="max-width: 500px;">
-                            Đây là bài học chuyên sâu thuộc lộ trình đào tạo chính thức. Bạn vui lòng liên hệ Admin hoặc đăng ký mở khóa để tham gia đầy đủ chương trình.
+                        <h4 class="text-white fw-bold mb-2" id="locked-overlay-title">Bài Học Đang Bị Khóa</h4>
+                        <p class="text-secondary small mb-4" id="locked-overlay-desc" style="max-width: 500px;">
+                            Bài giảng này đang trong lộ trình quay và hoàn thiện. Video sẽ được mở khóa ngay khi cập nhật lên hệ thống.
                         </p>
                         <div class="d-flex gap-3">
-                            <a href="https://t.me/" target="_blank" class="btn-gold">
-                                <i class="fa-brands fa-telegram me-1"></i> Liên Hệ Mở Khóa Ngay
-                            </a>
-                            <button class="btn btn-outline-light px-3" onclick="playFirstFreeLesson()">
-                                Xem Bài Miễn Phí Khác
+                            <button class="btn-gold" onclick="playFirstFreeLesson()">
+                                <i class="fa-solid fa-play me-1"></i> Xem Bài Đã Mở Khóa
                             </button>
                         </div>
                     </div>
@@ -371,7 +368,7 @@
             modulesToRender.forEach(item => {
                 item.module.lessons.forEach(l => {
                     totalViewVideos++;
-                    if (l.isFree) freeViewVideos++;
+                    if (l.isFree && !l.isPending) freeViewVideos++;
                 });
             });
 
@@ -389,7 +386,7 @@
             modulesToRender.forEach(item => {
                 const module = item.module;
                 const modIdx = item.originalIndex;
-                const modFreeCount = module.lessons.filter(l => l.isFree).length;
+                const modFreeCount = module.lessons.filter(l => l.isFree && !l.isPending).length;
                 
                 // Calculate global index offset for lesson numbering
                 let startLessonIndex = 1;
@@ -406,7 +403,7 @@
                             </div>
                             <div class="module-meta-info ms-2 flex-shrink-0">
                                 <span><i class="fa-solid fa-list-ul me-1"></i>${module.lessons.length}</span>
-                                ${modFreeCount > 0 ? `<span class="badge-free py-0 px-2" style="font-size:10px; white-space:nowrap;">${modFreeCount} MỞ KHÓA</span>` : ''}
+                                ${modFreeCount > 0 ? `<span class="badge-free py-0 px-2" style="font-size:10px; white-space:nowrap;">${modFreeCount} MỞ KHÓA</span>` : `<span class="badge-locked py-0 px-2" style="font-size:10px; white-space:nowrap;"><i class="fa-solid fa-key"></i> KHÓA</span>`}
                                 <i class="fa-solid fa-chevron-down ms-1 toggle-icon" id="module-icon-${modIdx}"></i>
                             </div>
                         </div>
@@ -420,15 +417,16 @@
                     const thumbUrl = lesson.banner || (cleanId ? `https://img.youtube.com/vi/${cleanId}/mqdefault.jpg` : 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=120&q=80');
                     const idxStr = currentLessonNum < 10 ? `0${currentLessonNum}` : `${currentLessonNum}`;
                     const isActive = lesson.id === activeLessonId;
+                    const isLocked = !lesson.isFree || lesson.isPending;
 
                     html += `
-                        <div class="playlist-video-item ${isActive ? 'active' : ''}" id="nav-item-${lesson.id}" onclick="selectLesson('${lesson.id}', true)">
+                        <div class="playlist-video-item ${isActive ? 'active' : ''} ${isLocked ? 'is-locked' : ''}" id="nav-item-${lesson.id}" onclick="selectLesson('${lesson.id}', true)">
                             <div class="video-item-index">${idxStr}</div>
                             <img src="${thumbUrl}" class="video-item-thumb" alt="thumbnail">
                             <div class="video-item-details">
                                 <div class="video-item-title">${lesson.title}</div>
                                 <div class="video-item-badges">
-                                    ${lesson.isFree ? `<span class="badge-free py-0 px-1" style="font-size:10px;"><i class="fa-solid fa-unlock"></i> ĐÃ MỞ KHÓA</span>` : `<span class="badge-locked py-0 px-1" style="font-size:10px;"><i class="fa-solid fa-lock"></i> KHÓA</span>`}
+                                    ${!isLocked ? `<span class="badge-free py-0 px-1" style="font-size:10px;"><i class="fa-solid fa-unlock"></i> ĐÃ MỞ KHÓA</span>` : `<span class="badge-locked py-0 px-1" style="font-size:10px;"><i class="fa-solid fa-key"></i> KHÓA</span>`}
                                     <span class="text-secondary" style="font-size:11px;"><i class="fa-regular fa-clock me-1"></i> ${lesson.duration || ''}</span>
                                     <span class="tag-now-playing ${isActive ? '' : 'd-none'}" id="now-tag-${lesson.id}"><i class="fa-solid fa-play"></i> Đang xem</span>
                                 </div>
@@ -593,6 +591,25 @@
                     }
                 } catch (e) {}
 
+            } else if (!lesson.isFree) {
+                // Locked / Upcoming Lesson State (Red Key)
+                document.getElementById('meta-badge-status').className = 'badge-locked';
+                document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-key"></i> ĐANG KHÓA`;
+
+                pendingOverlay.style.display = 'none';
+                clearMp4Player();
+
+                const lockedTitle = document.getElementById('locked-overlay-title');
+                const lockedDesc = document.getElementById('locked-overlay-desc');
+                if (lockedTitle) lockedTitle.innerText = lesson.isPending ? `Đang Khóa · Sắp Ra Mắt` : `Bài Học Đang Bị Khóa`;
+                if (lockedDesc) lockedDesc.innerText = lesson.isPending
+                    ? `Bài giảng "${lesson.title}" đang được đội ngũ hoàn thiện & quay video. Bạn có thể xem trước phần tóm tắt mục tiêu bên dưới hoặc học tiếp các bài đã mở khóa.`
+                    : `Đây là bài học chuyên sâu đang khóa. Vui lòng xem các bài đã mở khóa trước hoặc liên hệ đội ngũ hỗ trợ.`;
+
+                lockedOverlay.style.display = 'flex';
+                iframe.src = '';
+                iframe.style.display = 'none';
+
             } else if (lesson.isPending || (!lesson.youtubeId && !lesson.videoUrl && !lesson.driveId) || (lesson.duration && lesson.duration.includes('Chờ upload'))) {
                 // Pending Upload State
                 document.getElementById('meta-badge-status').className = 'badge bg-warning text-dark font-bold px-2 py-1';
@@ -638,7 +655,7 @@
             } else {
                 // Locked Paid Lesson State
                 document.getElementById('meta-badge-status').className = 'badge-locked';
-                document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-lock"></i> Khóa Nâng Cao`;
+                document.getElementById('meta-badge-status').innerHTML = `<i class="fa-solid fa-key"></i> ĐANG KHÓA`;
                 
                 pendingOverlay.style.display = 'none';
                 clearMp4Player();
@@ -699,7 +716,7 @@
             if (!currentCourseData) return;
             for (let mod of currentCourseData.modules) {
                 for (let l of mod.lessons) {
-                    if (l.isFree) {
+                    if (l.isFree && !l.isPending) {
                         selectLesson(l.id, true);
                         return;
                     }

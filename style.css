@@ -404,16 +404,28 @@ body.lms-body {
 }
 
 .badge-locked {
-    background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.18);
+    color: #ff4d4f;
+    border: 1px solid rgba(239, 68, 68, 0.45);
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 4px;
+}
+
+.badge-locked i {
+    color: #ff4d4f;
+}
+
+.playlist-video-item.is-locked {
+    opacity: 0.78;
+}
+
+.playlist-video-item.is-locked:hover {
+    opacity: 1;
 }
 
 .lesson-progress-box {

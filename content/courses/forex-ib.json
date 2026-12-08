@@ -8,7 +8,7 @@
   "level": "Dành Cho IB & Leader Cộng Đồng",
   "studentsCount": "680+ IB & Agency",
   "rating": "5.0/5.0",
-  "totalLessons": 14,
+  "totalLessons": 25,
   "totalDuration": "Đang cập nhật",
   "welcomeMessage": "Chào mừng anh/chị em IB & đối tác đồng hành đến với khu vực lưu trữ bài giảng khóa KOC Tài Chính Số - Nguồn Thu Thứ 2 Cho Người Đi Làm!\n\nToàn bộ nội dung trong khóa học này được team đóng gói theo lộ trình từng Module từ Tư duy nền tảng, Công thức thực hành đến Kiếm khách và Giữ khách bền vững.\n\nHãy bấm 'Tiếp tục học' để mở phòng học và theo dõi từng bài giảng nhé!",
   "description": "Đóng gói quy trình từ A-Z giúp anh em đối tác làm chủ nghề KOC Tài Chính Số: khai mở tư duy định vị bản thân, thu hút khách hàng tự nhiên và giữ chân cộng đồng bền vững.",
@@ -144,23 +144,23 @@
       "lessons": [
         {
           "id": "ib-3-1",
-          "title": "3.1 - Chiến Lược Thu Hút Khách Hàng Tự Nhiên",
+          "title": "3.1 - Cách Gieo Nhu Cầu Đúng Để Gia Tăng Lượng KH Tiềm Năng",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "isPending": true,
-          "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.1\nCách thu hút khách hàng tiềm năng tự nhiên thông qua chia sẻ giá trị."
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.1\nCách gieo đúng nhu cầu (đòn bẩy 1) để người lạ tự quan tâm và chủ động kết nối, không cần chèo kéo."
         },
         {
           "id": "ib-3-2",
-          "title": "3.2 - Xây Dựng Phễu & Chuyển Đổi Hiệu Quả",
+          "title": "3.2 - Cách Bồi Đắp Niềm Tin Để Gia Tăng Tỉ Lệ Chuyển Đổi",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "isPending": true,
-          "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.2\nQuy trình dẫn dắt và chuyển đổi khách hàng không cần chèo kéo."
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 3.2\nGỡ từng nghi ngờ, bồi đắp niềm tin bằng bằng chứng thực tế và sự nhất quán để tăng tỉ lệ chuyển đổi (đòn bẩy 2)."
         }
       ]
     },
@@ -170,33 +170,173 @@
       "lessons": [
         {
           "id": "ib-4-1",
-          "title": "4.1 - Nghệ Thuật Đồng Hành & Chăm Sóc Cộng Đồng",
+          "title": "4.1 - Hành Trình Onboarding & Trải Nghiệm Khách Hàng Mới",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "isPending": true,
-          "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.1\nQuy trình đồng hành, giải đáp và giữ chân khách hàng gắn bó lâu dài."
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.1\nThiết kế hành trình đón khách bài bản để khách hàng mới cảm thấy an tâm, rõ ràng và dễ bắt đầu."
         },
         {
           "id": "ib-4-2",
-          "title": "4.2 - Quản Trị Hệ Thống & Hỗ Trợ Khách Hàng Bền Vững",
+          "title": "4.2 - Nghệ Thuật Đồng Hành & Chăm Sóc Cộng Đồng",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "isPending": true,
-          "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.2\nCách vận hành cộng đồng chuyên nghiệp và nhân bản đội ngũ."
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.2\nQuy trình đồng hành, giải đáp và giữ chân khách hàng gắn bó lâu dài cùng hệ sinh thái."
         },
         {
           "id": "ib-4-3",
-          "title": "4.3 - Tổng Kết Lộ Trình & Kế Hoạch Hành Động",
+          "title": "4.3 - Quản Trị Hệ Thống & Hỗ Trợ Khách Hàng Bền Vững",
           "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
           "youtubeId": "",
           "isPending": true,
-          "isFree": true,
-          "duration": "Chờ upload video",
-          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.3\nTổng hợp toàn bộ quy trình và checklist hành động hàng tuần."
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 4.3\nChuẩn hóa quy trình chăm sóc, quản trị rủi ro và duy trì chất lượng hỗ trợ khi tệp khách tăng trưởng."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 6,
+      "title": "Module 5: Nhân Khách",
+      "lessons": [
+        {
+          "id": "ib-5-1",
+          "title": "5.1 - Tạo Trải Nghiệm Vượt Trội Để Khách Tự Nguyện Giới Thiệu",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 5.1\nXây cơ chế truyền miệng tự nhiên (referral) giúp khách hàng hài lòng tự nguyện giới thiệu bạn bè, đối tác."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 7,
+      "title": "Module 6: Cỗ Máy Nhân Hiệu",
+      "lessons": [
+        {
+          "id": "ib-6-1",
+          "title": "6.1 - Định Vị Nhân Hiệu & Xây Trụ Cột Nội Dung Lõi",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 6.1\nXác định hình ảnh, thông điệp nhất quán và các trụ cột nội dung giúp khách nhớ đến bạn."
+        },
+        {
+          "id": "ib-6-2",
+          "title": "6.2 - Hệ Thống Nội Dung Đa Định Dạng (Biết – Tin – Mua)",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 6.2\nPhối hợp Stories, bài viết ngắn/dài, Reels và Livestream theo đúng hành trình chuyển hóa khách hàng."
+        },
+        {
+          "id": "ib-6-3",
+          "title": "6.3 - Vận Hành Cỗ Máy Nhân Hiệu Đều Đặn Cho Người Đi Làm",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 6.3\nLịch xuất bản tinh gọn 1–2 giờ/ngày giúp người đi làm vẫn duy trì hiện diện đều đặn không kiệt sức."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 8,
+      "title": "Module 7: Lộ Trình Chinh Phục Cột Mốc 1.000$ Đầu Tiên",
+      "lessons": [
+        {
+          "id": "ib-7-1",
+          "title": "7.1 - Chia Nhỏ Cột Mốc 1.000$ Thành Chỉ Số & Đòn Bẩy Cụ Thể",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 7.1\nTính ngược mục tiêu 1.000$ thành các con số đầu vào cụ thể theo công thức 5 Ways."
+        },
+        {
+          "id": "ib-7-2",
+          "title": "7.2 - Lộ Trình Thực Chiến Từng Tuần Chinh Phục Cột Mốc Đầu Tiên",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 7.2\nBản đồ hành động thực chiến theo từng tuần để tạo dòng tiền đầu tiên bền vững."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 9,
+      "title": "Module 8: Bộ Công Cụ Tăng Tốc",
+      "lessons": [
+        {
+          "id": "ib-8-1",
+          "title": "8.1 - Thiết Lập Workspace & Quy Trình Làm Việc Tinh Gọn",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 8.1\nTổ chức không gian làm việc, lịch nội dung và theo dõi khách hàng khoa học."
+        },
+        {
+          "id": "ib-8-2",
+          "title": "8.2 - Khai Thác Kho Video, Hình Ảnh & Tài Nguyên Truyền Thông",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 8.2\nTận dụng kho tư liệu có sẵn của đội ngũ để rút ngắn thời gian sản xuất nội dung."
+        },
+        {
+          "id": "ib-8-3",
+          "title": "8.3 - Ứng Dụng AI & Bộ Công Cụ Tăng Tốc Triển Khai",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 8.3\nKết hợp AI và mẫu biểu chuẩn hóa để nâng cao hiệu suất viết bài, quay clip và chăm sóc khách."
+        }
+      ]
+    },
+    {
+      "moduleIndex": 10,
+      "title": "Kế hoạch hành động — Cột mốc đầu tiên",
+      "lessons": [
+        {
+          "id": "ib-9-1",
+          "title": "9.1 - Checklist Hành Động Theo Tuần & Tháng",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 9.1\nTổng hợp checklist thực thi hàng ngày, hàng tuần để biến toàn bộ kiến thức thành kết quả thực tế."
+        },
+        {
+          "id": "ib-9-2",
+          "title": "9.2 - Đo Lường, Rà Soát & Tối Ưu Vòng Lặp Tăng Trưởng",
+          "banner": "/assets/images/uploads/koc-tai-chinh-so-banner.jpg",
+          "youtubeId": "",
+          "isPending": true,
+          "isFree": false,
+          "duration": "Sắp ra mắt",
+          "summaryMarkdown": "### 🎯 Mục tiêu bài 9.2\nDuy trì vòng lặp Học → Làm → Đo lường → Điều chỉnh để tăng trưởng thu nhập ổn định dài hạn."
         }
       ]
     }
