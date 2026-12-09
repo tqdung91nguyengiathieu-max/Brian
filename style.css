@@ -717,6 +717,32 @@ body.lms-body {
     filter: blur(14px) brightness(.55);
 }
 
+/* Course detail hero cover: show the full photo (no cropped heads) on a blurred backdrop */
+.course-hero-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111827;
+}
+
+.course-hero-frame::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background: var(--hero-bg) center / cover no-repeat;
+    filter: blur(16px) brightness(.5);
+}
+
+.course-hero-frame img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 .course-card-img {
     position: relative;
     display: block;

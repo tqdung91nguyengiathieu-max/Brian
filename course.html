@@ -93,7 +93,9 @@
                 </div>
                 <div class="col-lg-5">
                     <div class="course-card-dark p-2" style="border: 2px solid #f59e0b;">
-                        <img src="" id="course-hero-img" class="rounded-3 w-100" style="height: 280px; object-fit: cover;" alt="course banner">
+                        <div class="course-hero-frame" id="course-hero-frame">
+                            <img src="" id="course-hero-img" alt="course banner">
+                        </div>
                         <div class="p-3 text-center">
                             <div class="text-warning fw-bold mb-1"><i class="fa-solid fa-box-archive me-1"></i> Đóng Gói Bài Giảng Đào Tạo Nội Bộ</div>
                             <small class="text-secondary">Truy cập xem lại bất kỳ lúc nào • Tổng hợp tóm tắt cốt lõi</small>
@@ -449,6 +451,8 @@
                 document.getElementById('hero-level').innerText = course.level || 'Cơ Bản Đến Nâng Cao';
                 document.getElementById('hero-students').innerText = course.studentsCount || '1,000+ Học viên';
                 document.getElementById('course-hero-img').src = course.image;
+                const heroFrame = document.getElementById('course-hero-frame');
+                if (heroFrame) heroFrame.style.setProperty('--hero-bg', `url("${new URL(course.image, window.location.href).href}")`);
 
                 // Set CTA button link to first free lesson
                 let firstLessonId = null;
